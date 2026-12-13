@@ -1,0 +1,298 @@
+# Roadmap
+
+- [x] A High level understanding of backend
+    - [x] What is a backend ?
+    - [x] What happens when we open a website ?
+    - [x] Why do we need a backend ?
+- [x] HTTP protocol
+    - [x] HTTP
+        - [x] Client-Server model
+        - [x] Stateless
+    - [x] TCP
+        - [x] TCP is connection oriented
+    - [x] The OSI model
+        - [x] Full data flow
+    - [x] HTTP versions overview
+    - [x] HTTP request and response
+        - [x] HTTP request
+        - [x] HTTP response
+    - [x] HTTP headers
+    - [x] HTTP methods
+        - [x] HEAD method
+        - [x] OPTIONS method
+        - [x] Idempotent vs Non-Idempotent methods
+    - [x] HTTP Status codes
+        - [x] 1xx
+        - [x] 2xx
+        - [x] 3xx
+        - [x] 4xx
+        - [x] 5xx
+    - [x] HTTP caching
+        - [x] Strong caching
+        - [x] Revalidation caching
+    - [x] Content negotiation
+    - [x] HTTP compression
+    - [x] Persistent connection
+        - [x] keep-alive
+        - [x] Closing connection
+    - [x] Handling large request and response
+        - [x] Multipart request
+        - [x] Streaming response
+    - [x] SSL and TLS
+    - [x] HTTPS
+- [x] Routing
+    - [x] What is Routing ?
+    - [x] Types of routing
+        - [x] Static routing
+        - [x] Dynamic routing
+        - [x] Query routing
+    - [x] Why routing is needed ?
+    - [x] Catch-all route
+    - [x] Route versioning
+        - [x] Route deprecation
+- [x] Serialization and Deserialization
+    - [x] What is Serialization ?
+    - [x] What is Deserialization ?
+    - [x] Serialization and Deserialization
+        - [x] Why Application layer ?
+    - [x] Serialization standards
+- [x] Authentication and Authorization
+    - [x] Authentication
+    - [x] Types of authentications
+        - [x] Stateful authentication
+        - [x] Stateless authentication
+        - [x] API key authentication
+        - [x] OAuth
+        - [x] OIDC
+    - [x] JWT
+        - [x] JWT structure
+        - [x] JWT authentication flow
+        - [x] Advantages of JWT
+        - [x] Disadvantages of JWT
+        - [x] Access token and Refresh token
+    - [x] OAuth
+        - [x] Delegation
+        - [x] OAuth roles
+        - [x] OAuth flow
+    - [x] JWT vs OAuth
+        - [x] When to use JWT ?
+        - [x] When to use OAuth ?
+    - [x] Evolution of authentication
+        - [x] Basic password authentication
+        - [x] Session based authentication
+        - [x] Token based authentication
+        - [x] JWT authentication
+        - [x] OAuth authentication
+        - [x] OpenID Connect (OIDC)
+        - [x] Multi-factor authentication (MFA)
+        - [x] Passwordless authentication
+        - [x] Passkeys / WebAuthn
+    - [x] Authorization
+    - [x] Authorization models
+        - [x] Role Based Access Control (RBAC)
+        - [x] Permission-based authorization
+        - [x] Attribute Based Access Control (ABAC)
+        - [x] Resource-based authorization
+- [x] Validation and Transformation
+    - [x] Validation
+    - [x] Transformation
+    - [x] Validation vs transformation
+    - [x] Client side process and Server side process
+        - [x] Client side validations
+        - [x] Server side validations
+        - [x] Server side transformation
+        - [x] Client side vs Server side validation
+        - [x] Complete flow
+- [ ] Backend Architecture
+    - [x] Backend Layers
+    - [x] Handler Layer
+    - [x] Service Layer
+    - [x] Repository Layer
+    - [ ] MVC Architecture
+    - [ ] Modular Architecture
+    - [x] Middlewares
+    - [x] next in Middlewares
+    - [x] Types of Middlewares
+        - [x] Security middleware
+        - [x] Logging middleware
+    - [x] Request context
+        - [x] Why not use Global variables ?
+- [x] REST Architecture
+    - [x] API
+    - [x] Types of APIs
+        - [x] REST
+        - [x] SOAP
+        - [x] GraphQL
+        - [x] gRPC
+        - [x] Websockets
+        - [x] Comparison Snapshot of all APIs
+    - [x] Why the name REST ?
+        - [x] Representational
+        - [x] State
+        - [x] Transfer
+    - [x] REST Constraints
+        - [x] Client-Server separation
+        - [x] Statelessness
+        - [x] Cacheable
+        - [x] Uniform Interface
+        - [x] Layered System
+        - [x] Code on Demand
+    - [x] Naming Convention
+- [x] Database
+    - [x] Database
+    - [x] Why do we need a Database ?
+    - [x] Database in Backend Context
+        - [x] Why does a backend need a database ?
+        - [x] RAM vs Disk
+        - [x] Caching vs Redis
+    - [x] DBMS
+        - [x] Responsibility of DBMS
+        - [x] Advantages of DBMS over traditional file systems
+    - [x] Types of DBMS
+        - [x] Relational DBMS
+        - [x] Non-Relational DBMS
+        - [x] Relational vs Non-Relational DBMS
+    - [x] Schema
+        - [x] Schema design
+        - [x] Types of Relationship
+    - [x] DBMS Driver
+    - [x] ORM
+        - [x] Read
+        - [x] Write
+        - [x] Architecture of ORM
+        - [x] Advantages of ORM
+        - [x] Disadvantages of ORM
+    - [x] ODM
+        - [x] Read
+        - [x] Write
+        - [x] Architecture of ODM
+        - [x] Advantages of ODM
+        - [x] Disadvantages of ODM
+    - [x] Database Migration
+        - [x] Migration file
+        - [x] Migration history table
+        - [x] Up Migration
+        - [x] Down Migration
+        - [x] Data Migration
+        - [x] Seeding the data
+    - [x] Advanced Database Features
+        - [x] Indexing
+        - [x] Query Optimization
+        - [x] Replication
+        - [x] Sharding
+        - [x] Transactions
+        - [x] ACID Theorem
+        - [x] CAP Theorem
+        - [x] Concurrency Control and MVCC
+        - [x] Views and Materialized Views
+        - [x] Connection Pooling
+        - [x] Stored Procedures and Triggers
+        - [x] Backup and Recovery
+- [ ] CRUD deep dive
+    - [ ] How CRUD operations are mapped to HTTP methods ?
+    - [ ] Pagination, Search API, Sorting, Filtering
+- [ ] Business Logic Layer (BLL)
+    - [ ] Different layers of request cycle
+    - [ ] Separation of concern
+- [ ] Caching
+    - [ ] What is caching and the need of caching ?
+    - [ ] Types of caching
+    - [ ] Client side caching and Server side caching
+    - [ ] Caching strategies
+    - [ ] Cache eviction strategies
+    - [ ] Caching validation
+    - [ ] Level of caching
+    - [ ] DB Caching
+    - [ ] Cache hit and miss ratio
+- [ ] Transactional emails
+    - [ ] What are transactional emails ?
+    - [ ] Common use cases
+    - [ ] Anatomy of transactional emails
+    - [ ] Dynamic parameters to make it personalised
+- [ ] Task queuing and scheduling
+    - [ ] Use of task queuing
+    - [ ] Job scheduling
+    - [ ] Components of task queue
+    - [ ] Flow of a task dependency
+    - [ ] Task groups
+    - [ ] Retries in task queues
+- [ ] Elasticsearch
+    - [ ] Why use elasticsearch ?
+    - [ ] Use cases of elasticsearch
+    - [ ] How to create and manage indexes
+    - [ ] Understanding Analysers, Boosting and Pagination
+    - [ ] Advance search patterns
+    - [ ] Kibana
+    - [ ] Best practices
+- [ ] Error handling
+    - [ ] Different types of errors
+    - [ ] Error handling strategies
+    - [ ] Global error handlers
+    - [ ] Stack traces
+    - [ ] Monitoring and logging errors
+    - [ ] Error alerts
+- [ ] Config management
+    - [ ] Why config management ?
+    - [ ] Use cases of config management
+    - [ ] Best practices
+- [ ] Logging, Monitoring and Observability
+    - [ ] Differences between logging, monitoring and observability
+    - [ ] Types of logging
+    - [ ] Levels of logging
+    - [ ] Centralized logging
+    - [ ] Types of Monitoring
+    - [ ] Tools for monitoring: Grafana and Prometheus
+    - [ ] How to manage alerts ?
+    - [ ] Pillars of Observability
+- [ ] Graceful shutdown
+    - [ ] Why do we need graceful shutdown ?
+    - [ ] How does it work ?
+    - [ ] Use cases of graceful shutdown
+    - [ ] Signal handling
+- [ ] Security
+    - [ ] Different aspects of security in backend
+    - [ ] Avoiding different security attacks
+    - [ ] Principles of secure software design
+    - [ ] Importance of input validation, sanitization, rate limits, CORS, same side cookies
+- [ ] Scaling and performance
+    - [ ] Metrics of performance
+    - [ ] Identifying bottlenecks
+    - [ ] Optimization
+    - [ ] Minimize network overhead
+    - [ ] Performance testing
+    - [ ] Best practices to write a code and maintain a codebase
+- [ ] Concurrency and parallelism
+    - [ ] Difference between concurrency and parallelism
+    - [ ] Concurrency in IO bound task
+    - [ ] Parallelism in CPU bound task
+- [ ] Object storage and large files
+    - [ ] Use cases of object storage
+    - [ ] How to handle large files
+    - [ ] Multipart file upload
+- [ ] Real-time backend systems
+    - [ ] Web sockets
+    - [ ] Server side events
+- [ ] Testing and code quality
+    - [ ] Types of testing
+    - [ ] Test driven development
+    - [ ] How to automate test in CI/CD environment
+    - [ ] How to manage code quality with external linting
+    - [ ] Measures of code quality
+- [ ] 12 Factor app principle
+- [ ] OpenAPI standard
+    - [ ] Need of openAPI standards
+    - [ ] Use cases of openAPI
+    - [ ] OpenAPI document
+    - [ ] Tools surrounding OpenAPI: Swagger, Postman
+- [ ] Web hooks
+    - [ ] Use cases of web hooks
+    - [ ] API vs web hooks
+    - [ ] Key components of web hooks
+    - [ ] Best practices
+- [ ] DevOps for backend engineer
+    - [ ] CI/CD
+    - [ ] Version controlling
+    - [ ] Infrastructure as code
+    - [ ] Docker
+    - [ ] Kubernetes
+    - [ ] Deployment strategies

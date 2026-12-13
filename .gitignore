@@ -1,5 +1,6 @@
 # Configs
 .vscode/
+.idea/
 
 # cpp files
 oop.cpp
