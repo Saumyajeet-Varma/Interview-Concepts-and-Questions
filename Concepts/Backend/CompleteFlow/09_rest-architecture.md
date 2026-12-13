@@ -13,7 +13,7 @@ The waiter is the API.
 What API defines in tech terms:
 
 * What requests you can make (endpoints)
-* How to make them (methods like GET, POST)
+* How to make them (methods like `GET`, `POST`)
 * What you’ll get back (response format like JSON)
 
 # **Types of APIs**
@@ -24,13 +24,13 @@ Everything is a resource, accessed via URLs
 **Key Characteristics:**
 
 * Stateless (server doesn’t remember the client)
-* Uses HTTP methods (GET, POST, PUT, DELETE)
+* Uses HTTP methods (`GET`, `POST`, `PUT`, `DELETE`)
 * Typically JSON
 
 **Examples**:
 
-* /users/10
-* /products/21
+* `/users/10`
+* `/products/21`
 
 **When to use:**
 
@@ -50,11 +50,13 @@ Strict protocol using XML messages
 
 **Example:**
 
-* \<Envelope\>
-*     \<Body\>  
-*         \<GetUser\>\</GetUser\>  
-*     \</Body\>  
-* \</Envelope\>
+```
+<Envelope>
+    <Body>  
+        <GetUser></GetUser>  
+    </Body>  
+</Envelope>
+```
 
 **When to use:**
 
@@ -68,18 +70,20 @@ Honestly, you’ll rarely choose this yourself.
 Client asks for exact data it needs  
 **Key characteristics:**
 
-* Single endpoint (/graphql)
+* Single endpoint (`/graphql`)
 * Flexible queries
 * Avoids over-fetching / under-fetching
 
 **Example:**
 
-* query {
-*     user(id: 1\) {  
-*         name  
-*         email  
-*     }  
-* }
+```
+query {
+    user(id: 1) {  
+        name  
+        email  
+    }  
+}
+```
 
 **When to use:**
 
@@ -99,9 +103,11 @@ High-performance communication using **Protocol Buffers**
 
 **Example:**
 
-* service UserService {
-*     rpc GetUser (UserRequest) returns (UserResponse);  
-* }
+```
+service UserService {
+    rpc GetUser (UserRequest) returns (UserResponse);  
+}
+```
 
 **When to use:**
 
@@ -149,7 +155,7 @@ The JSON client receives is actually a representation of the real data.
 This is about the state of the resource, not the server session.  
 Example:
 
-* /users/10 \- user exists with the name “Samm”
+* `/users/10` \- user exists with the name “Samm”
 * After update \- name becomes “Saumyajeet”
 
 The state of the resource has changed.
@@ -183,9 +189,9 @@ It has 4 sub-parts:
 
 * **Resource Identification**
     * Use URLs to represent resources not http.
-        * **/users/10 ✅**
-        * **/orders/21 ✅**
-        * **/getUser?id=10 ❌**
+        * **`/users/10` ✅**
+        * **`/orders/21` ✅**
+        * **`/getUser?id=10` ❌**
 * **Manipulation via Representations**
     * Client modifies resources using data (JSON)
 * **Self-descriptive Messages**
@@ -197,10 +203,12 @@ It has 4 sub-parts:
 * **HATEOAS** (rarely implemented)
     * Hypermedia links guide client
     * Example:
-        * {
-        *     "user": "Samm",  
-        *     "orders": "/users/1/orders"  
-        * }
+    ```      
+    {
+          "user": "Samm",  
+          "orders": "/users/1/orders"  
+    }
+    ```
 
 ### Layered System
 
