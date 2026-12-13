@@ -106,9 +106,9 @@ What happens in text files ? If data is stored in .txt file, our application mus
 A DBMS provides a defined structure or schema for organizing data.  
 The DBMS enforces the constraints which are defined like (defined by user):
 
-* id must be unique
-* name cannot be NULL
-* email must be unique
+* `id` must be unique
+* `name` cannot be NULL
+* `email` must be unique
 
 Your application must validate the data itself, a DBMS provides schemas, data types, and constraints to enforce data correctness.
 
@@ -197,7 +197,7 @@ It specifies things like:
 
 ### Schema Design
 
-Schema design is the process of deciding how data should be structured, organized, stored, adn related within a database  
+Schema design is the process of deciding how data should be structured, organized, stored, and related within a database  
 A good schema design helps improve:
 
 * Data consistency
@@ -402,7 +402,7 @@ Migrations allow you to:
 ### Migration file
 
 A migration file is a file containing the database changes that need to be applied.  
-Suppose you want to add a phone column to your users table  
+Suppose you want to add a `phone` column to your users table  
 A migration file might contain:
 
 ```sql
@@ -412,7 +412,7 @@ ADD COLUMN phone VARCHAR(15);
 
 Migration tools usually maintain a directory containing migration files
 
-```
+```md
 prisma/
 │
 ├── schema.prisma
@@ -430,15 +430,15 @@ prisma/
 
 Here:
 
-* init creates the initial database structure
-* add\_phone adds the phone column
+* `init` creates the initial database structure
+* `add_phone` adds the phone column
 * Each migration has a unique identifier
 * Migration history helps determine which changes have already been applied
 
 ### Migration history table
 
 Migration tools maintain a table in the database to track applied migrations.  
-In prisma, this table is called \_prisma\_migrations  
+In prisma, this table is called `_prisma_migrations`  
 It tracks information such as:
 
 * Migration name
@@ -472,12 +472,12 @@ There is a slight difference between schema migration and data migration
 **Schema Migration:** Changes the structure of the database  
 **Data Migration:** Changes or transforms the actual data stored in the database
 
-Suppose your users table has first\_name and last\_name  
-Now your application requires a single full\_name column  
+Suppose your users table has `first_name` and `last_name`  
+Now your application requires a single `full_name` column  
 You need to:
 
-1. Add the full\_name column
-2. Combine first\_name and last\_name
+1. Add the `full_name` column
+2. Combine `first_name` and `last_name`
 3. Populate the new column
 4. Eventually remove the old columns if they are no longer needed
 
@@ -520,14 +520,14 @@ VALUES
 **Example with seeding**  
 Create a file:
 
-```
+```md
 prisma/
     schema.prisma
     seed.ts
     migrations/
 ```
 
-Inside seed.ts:
+Inside `seed.ts`:
 
 ```ts
 import { PrismaClient } from "../generated/prisma/client";
@@ -572,7 +572,7 @@ main()
 **How to seed data using Prisma**  
 Step 01: Install tsx
 
-```
+```bash
 npm install -D tsx
 ```
 
@@ -640,11 +640,11 @@ main()
 
 Step 04: Execute the seed script
 
-```
+```bash
 npx prisma db seed
 ```
 
-Prisma executes the command configured in prisma.config.ts
+Prisma executes the command configured in `prisma.config.ts`
 
 **Migration tools**
 
@@ -679,7 +679,7 @@ FROM transactions
 WHERE user_id = 101;
 ```
 
-If there is no index on user\_id, PostgreSQL may perform a **Sequential Scan**.  
+If there is no index on `user_id`, PostgreSQL may perform a **Sequential Scan**.  
 For a table with 1 million rows, the database may need to examine all 1 million rows.
 
 **With Indexing**  
@@ -709,13 +709,13 @@ This avoids checking every record.
 
 **Types of Indexes**
 
-| Index type | Purpose | Example |
-| :---- | :---- | :---- |
-| B-tree | Equality, range, sorting | age \> 20 |
-| Hash | Equality comparisons | user\_id \= 101 |
+| Index type | Purpose | Example                  |
+| :---- | :---- |:-------------------------|
+| B-tree | Equality, range, sorting | `age > 20`               |
+| Hash | Equality comparisons | `user_id = 101`          |
 | GIN | Multi-value and composite data | JSONB, arrays, full-text |
-| GiST | Spatial and specialized searches | Geometrical data |
-| BRIN | Large tables with naturally correlated data | Time-series records |
+| GiST | Spatial and specialized searches | Geometrical data         |
+| BRIN | Large tables with naturally correlated data | Time-series records      |
 
 **Unique Index**  
 Ensures that duplicate indexed values aren’t allowed.
@@ -745,7 +745,7 @@ ORDER BY created_at DESC;
 ```
 
 **Important:** Column order matters  
-An index on (user\_id, created\_at) is specially useful for queries filtering by user\_id, or by user\_id and created\_at
+An index on (`user_id`, `created_at`) is specially useful for queries filtering by `user_id`, or by `user_id` and `created_at`
 
 **Disadvantages of Indexing**
 
@@ -792,12 +792,12 @@ This shows information such as:
 * Number of rows returned
 * Number of rows examined
 
-EXECUTE ANALYZE actually executes the query, so be careful when using it with queries that modify data.
+`EXECUTE ANALYZE` actually executes the query, so be careful when using it with queries that modify data.
 
 ### Database Partitioning
 
 Partitioning is the process of dividing a large database table into smaller, manageable pieces called partitions  
-Suppose we have an application that has 100 million transactions, searching through one massive table can become expensive. Instead we can divide transactions based on their creation date. E.g. transaction\_2024, transactions\_2025, transactions\_2026.
+Suppose we have an application that has 100 million transactions, searching through one massive table can become expensive. Instead we can divide transactions based on their creation date. E.g. `transaction_2024`, `transactions_2025`, `transactions_2026`.
 
 **Types of partitioning**
 
@@ -977,7 +977,7 @@ Both are used to simplify queries and present data in a reusable format
 
 **View**  
 A View is a virtual table created using a SQL query  
-Suppose you frequently need user information along with their transactions. Instead of writing the same JOIN repeatedly:
+Suppose you frequently need user information along with their transactions. Instead of writing the same `JOIN` repeatedly:
 
 ```sql
 CREATE VIEW user_transactions AS
@@ -1051,7 +1051,7 @@ The application borrows an available connection, executes its query, and returns
 
 **Stored Procedure**  
 A stored procedure is a reusable program stored and executed inside the database  
-PostgreSQL supports procedures using PL/pgSQL
+PostgreSQL supports procedures using **PL/pgSQL**
 
 ```sql
 CREATE PROCEDURE transfer_money(
@@ -1092,12 +1092,12 @@ FOR EACH ROW
 EXECUTE FUNCTION log_transaction();
 ```
 
-Here, log\_transaction() is a trigger function that you must define separately  
+Here, `log_transaction()` is a trigger function that you must define separately  
 Triggers can execute in response to:
 
-* INSERT
-* UPDATE
-* DELETE
+* `INSERT`
+* `UPDATE`
+* `DELETE`
 
 | Stored Procedure | Trigger |
 | :---- | :---- |
@@ -1113,19 +1113,19 @@ Backup and recovery mechanisms help restore data.
 
 Common PostgreSQL mechanisms include:
 
-* **Logical backup:** Export database structures and data using pg\_dump
+* **Logical backup:** Export database structures and data using `pg_dump`
 * **Physical backup:** Back up database files using supported physical backup mechanisms
 * **WAL (Write-Ahead Logging):** Records database changes to support crash recovery and point-in-time recovery when configured with suitable backups and WAL archives
 
 Example logical backup:
 
-```
+```bash
 pg_dump -U postgres application_db > backup.sql
 ```
 
 Restore:
 
-```
+```bash
 psql -U postgres application_db < backup.sql
 ```
 
