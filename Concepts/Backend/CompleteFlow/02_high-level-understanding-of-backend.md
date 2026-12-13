@@ -27,7 +27,7 @@ The browser recognizes that the user wants to access a resource from the interne
 **Step 02: DNS lookup**  
 Computers communicate using IP addresses, not domain names. Therefore, the browser must first find the IP address associated with the domain name
 
-example.com → 142.250.183.14
+`example.com → 142.250.183.14`
 
 The browser sends a request to the Domain Name System (DNS) to obtain the IP address of the website.
 
