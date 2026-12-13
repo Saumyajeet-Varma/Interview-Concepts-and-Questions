@@ -55,13 +55,13 @@ Before sending data. TCP creates a connection between client and server.
 This is called a TCP handshake.
 
 **Step 01: Client says “Can we talk ?”**  
-SYN
+`SYN`
 
 **Step 02: Server says “Yes”**  
-SYN-ACK
+`SYN-ACK`
 
 **Step 03: Client says “Ok let’s start”**  
-ACK
+`ACK`
 
 Connection Established  
 After a connection is established, HTTP runs on top of TCP.
@@ -85,10 +85,10 @@ Easy trick to remember: All People Seem To Need Data Processing.
 ### Full Data Flow
 
 Sender side:   
-Application → Presentation → Session → Transport → Network → Data Link → Physical
+`Application → Presentation → Session → Transport → Network → Data Link → Physical`
 
 Receiver side:  
-Physical → Data Link → Network → Transport → Session → Presentation → Application
+`Physical → Data Link → Network → Transport → Session → Presentation → Application`
 
 # **HTTP Versions Overview**
 
@@ -110,6 +110,7 @@ It has 3 main parts:
 * **Headers**: Metadata about request.
 * **Body (Optional)**: data sent in POST, PUT and PATCH call
 
+```
 POST /login HTTP/1.1  
 Host: example.com  
 Content-Type: application/json  
@@ -119,6 +120,7 @@ Authorization: Bearer token123
 "email": "user@gmail.com",  
 "password": "123456"  
 }
+```
 
 ### HTTP Response
 
@@ -129,6 +131,7 @@ It also has 3 main parts
 * **Headers**: Metadata about response
 * **Body**: Actual data
 
+```
 HTTP/1.1 200 OK  
 Content-Type: application/json  
 Content-Length: 52
@@ -137,21 +140,22 @@ Content-Length: 52
 "message": "Login successful",  
 "token": "abc123"  
 }
+```
 
 # **HTTP Headers**
 
 HTTP headers are grouped by who sends the and what they do.  
 Below mentioned are the main types.
 
-| Header | Description | Example |
-| :---- | :---- | :---- |
-| Request Headers | Tell server what client wants | Authorization User-Agent Accept Host Cookie Content-Type |
-| Response Headers | Tell client about response | Content-Type Set-Cookie Server Location Content-Length |
-| General Headers | Used in both request and response | Cache-Control Connection Date Via |
-| Representation Headers | Describe body data | Content-Type Content-Length Content-Encoding Content-Language |
-| Security Headers | Protect app from attacks | Strict-Transport-Security Content-Security-Policy X-Frame-Options X-Content-Type-Options |
-| Authentication Headers | Used in JWT auth, Basic auth, OAuth | Authorization WWW-Authenticate |
-| Caching Headers | Control browser caching | Cache-Control ETag Expires If-Modified-Since |
+| Header | Description | Example                                                                                             |
+| :---- | :---- |:----------------------------------------------------------------------------------------------------|
+| Request Headers | Tell server what client wants | `Authorization`, `User-Agent`, `Accept`, `Host`, `Cookie`, `Content-Type`                           |
+| Response Headers | Tell client about response | `Content-Type`, `Set-Cookie`, `Server`, `Location`, `Content-Length`                                |
+| General Headers | Used in both request and response | `Cache-Control`, `Connection`, `Date`, `Via`                                                        |
+| Representation Headers | Describe body data | `Content-Type`, `Content-Length`, `Content-Encoding`, `Content-Language`                            |
+| Security Headers | Protect app from attacks | `Strict-Transport-Security`, `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options` |
+| Authentication Headers | Used in JWT auth, Basic auth, OAuth | `Authorization`, `WWW-Authenticate`                                                                 |
+| Caching Headers | Control browser caching | `Cache-Control`, `ETag`, `Expires`, `If-Modified-Since`                                               |
 
 # **HTTP Methods**
 
@@ -159,33 +163,33 @@ HTTP Methods define what action the client wants to perform on the server.
 
 | Method | Purpose | Body | Example |
 | :---- | :---- | :---- | :---- |
-| GET | Fetch data | No | Get users |
-| POST | Create data | Yes | Create user |
-| PUT | Update (full) | Yes | Replace user |
-| PATCH | Update (partial) | Yes | Update email |
-| DELETE | Remove data | No | Delete user |
+| `GET` | Fetch data | No | Get users |
+| `POST` | Create data | Yes | Create user |
+| `PUT` | Update (full) | Yes | Replace user |
+| `PATCH` | Update (partial) | Yes | Update email |
+| `DELETE` | Remove data | No | Delete user |
 
-### HEAD Method
+### `HEAD` Method
 
-HEAD is same as GET, but returns headers only (no body).  
-We use HEAD  to check:
+`HEAD` is same as GET, but returns headers only (no body).  
+We use `HEAD` to check:
 
 * If resource exists
 * Content type
 * Content size
 * Last modified time
 
-### OPTIONS Method
+### `OPTIONS` Method
 
-OPTIONS asks what methods are allowed on this endpoint.  
-We use OPTIONS for:
+`OPTIONS` asks what methods are allowed on this endpoint.  
+We use `OPTIONS` for:
 
 * CORS preflight
 * API capability check
 * Check allowed methods
 
 **Preflight Request:**  
-A preflight request is a browser-sent OPTIONS request sent before the actual request to check if the server allows it (CORS).  
+A preflight request is a browser-sent `OPTIONS` request sent before the actual request to check if the server allows it (CORS).  
 It’s like asking permission before sending the real request.
 
 ### Idempotent vs Non-Idempotent Methods
@@ -193,13 +197,13 @@ It’s like asking permission before sending the real request.
 Idempotent \= same result multiple times.  
 Idempotent:
 
-* GET
-* PUT
-* DELETE
+* `GET`
+* `PUT`
+* `DELETE`
 
 Non-Idempotent
 
-* POST
+* `POST`
 
 # **HTTP Status Codes**
 
@@ -258,15 +262,15 @@ Result:
 
 Server sends:
 
-* Cache-Control: max-age=3600
+* `Cache-Control: max-age=3600`
     * Meaning \- Cache for 3600 seconds (1 hour)
-* Cache-Control: no-cache
+* `Cache-Control: no-cache`
     * Browser must revalidate
-* Cache-Control: no-store
+* `Cache-Control: no-store`
     * Never cache (login, tokens)
-* Cache-Control: public
+* `Cache-Control: public`
     * Cache anywhere (CDN allowed)
-* Cache-Control: private
+* `Cache-Control: private`
     * Cache only in browser
 
 ### Revalidation Caching
@@ -276,8 +280,8 @@ If unchanged, server returns 304 Not Modified.
 If changes, server returns 200 OK with new data.  
 Uses:
 
-* ETag
-* Last-Modified
+* `ETag`
+* `Last-Modified`
 
 # **Content Negotiation**
 
@@ -286,17 +290,17 @@ E.g.: JSON, XML, HTML, Image, Language.
 
 Request headers used in Content negotiation:
 
-* Accept: application/json
-* Accept-Language: en-US, hi-IN
-* Accept-Encoding: gzip, br
-* Accept-Charset: utf-8
+* `Accept: application/json`
+* `Accept-Language: en-US, hi-IN`
+* `Accept-Encoding: gzip, br`
+* `Accept-Charset: utf-8`
 
 Response headers used in Content negotiation:
 
-* Content-Type: application/json
-* Content-Language: en-US
-* Content-Encoding: gzip
-* Content-Type: application/json; charset=utf-8
+* `Content-Type: application/json`
+* `Content-Language: en-US`
+* `Content-Encoding: gzip`
+* `Content-Type: application/json; charset=utf-8`
 
 # **HTTP Compression**
 
@@ -308,7 +312,7 @@ Result:
 * Less bandwidth
 * Smaller responses
 
-Request header contains Accept-Encoding: gzip, br and Response header contains Content-Encoding: gzip, It means client support gzip and brotli, and response sends compressed data using gzip.  
+Request header contains `Accept-Encoding: gzip`, `br` and Response header contains `Content-Encoding: gzip`, It means client support gzip and brotli, and response sends compressed data using gzip.  
 gzip and brotli are compression algorithms.
 
 # **Persistent Connections**
@@ -323,15 +327,15 @@ In HTTP/1.0, Each request opens a new TCP connection:
 
 But with persistent connection HTTP/1.1, one connection is reused, hence much faster.
 
-### keep-alive
+### `keep-alive`
 
-keep-alive is the header used to enable persistent connection.  
-Connection: keep-alive  
+`keep-alive` is the header used to enable persistent connection.  
+`Connection: keep-alive`  
 Meaning: Don’t close the connection after response.
 
 ### Closing connection
 
-Connection: close  
+`Connection: close`  
 Server closes TCP connection.
 
 # **Handling large request and response**
@@ -348,7 +352,7 @@ Common for:
 * Form \+ file
 * Multiple files
 
-Header: Content-Type: multipart/form-data
+Header: `Content-Type: multipart/form-data`
 
 Without multipart: whole file loaded in memory.  
 With multipart: chunks are loaded in memory.
