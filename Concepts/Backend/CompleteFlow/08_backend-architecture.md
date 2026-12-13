@@ -80,12 +80,12 @@ Common use cases:
 * CORS
 * Request transformation
 
-# **next in Middleware**
+# **`next` in Middleware**
 
-next in middleware means “go to the next middleware / handler”  
+`next` in middleware means “go to the next middleware / handler”  
 It is a function you must call to continue request flow  
 If you don’t call next, the request hangs.  
-If you pass error as argument in next, it will jump to error middleware.
+If you pass `error` as argument in `next`, it will jump to error middleware.
 
 It is required because:
 

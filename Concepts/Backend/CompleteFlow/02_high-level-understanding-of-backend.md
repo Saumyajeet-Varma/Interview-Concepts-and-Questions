@@ -41,8 +41,10 @@ This step ensures that the communication between the client and server is secure
 **Step 04: Sending an HTTP request**  
 After the connection is established, the browser sends an HTTP request to the server.
 
-`GET / HTTP/1.1`  
-`Host: example.com`
+```
+GET / HTTP/1.1  
+Host: example.com
+```
 
 This request asks the server to send the homepage of the website.
 
@@ -64,8 +66,10 @@ The backend server may query the database using commands, and the database retur
 **Step 07: Server sends response**  
 After processing the request, the server sends an HTTP response back to the browser.
 
-`HTTP/1.1 200 OK`  
-`Content-Type: text/html`
+```
+HTTP/1.1 200 OK  
+Content-Type: text/html
+```
 
 **Step 08: Browser renders the page**  
 The browser receives the response and begins rendering the webpage.  

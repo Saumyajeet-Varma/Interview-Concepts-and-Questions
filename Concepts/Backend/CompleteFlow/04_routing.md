@@ -5,8 +5,8 @@ It maps a URL \+ HTTP method to a specific handler/function.
 Routing is the process of mapping incoming HTTP requests to the correct handler based on URL and method.
 
 Example:  
-GET /users  
-Routing decides get the data from /users path
+`GET /users`  
+Routing decides get the data from `/users` path
 
 # **Types of Routing**
 
@@ -15,18 +15,18 @@ Routing decides get the data from /users path
 Fixed path  
 Examples:
 
-* /users
-* /about
-* /contact
-* /login
-* /logout
+* `/users`
+* `/about`
+* `/contact`
+* `/login`
+* `/logout`
 
 ### Dynamic Routing
 
 Uses variables  
 Example:
 
-* /user/{id}
+* `/user/{id}`
     * Here id is the variable, it can be 1, 2, 10, anything.
     * These variables are called path params (parameters).
 
@@ -35,15 +35,15 @@ Example:
 It uses query parameters.  
 Example:
 
-* /users?role=admin\&active=true
-    * Here role=admin and active=true are query params (parameters).
-    * Written after ? and separated by &
+* `/users?role=admin\&active=true`
+    * Here `role=admin` and `active=true` are query params (parameters).
+    * Written after `?` and separated by `&`
 
 # **Why Routing is needed ?**
 
 Without routing:
 
-* Server wont know what to run
+* Server won't know what to run
 * All requests hit same code
 * No structure
 
@@ -59,30 +59,32 @@ Routing gives:
 Catch-all route is a route that matches everything that wasn’t matched before.
 
 For Example:  
-We have /users, /products, and /about  
-Client requests /xyz  
+We have `/users`, `/products`, and `/about`  
+Client requests `/xyz`  
 No route exists, hence the catch-all route handles it.
 
 Example URL:  
-GET \* or /\*
+`GET \*` or `/\*`
 
 # **Route Versioning**
 
 Route versioning means adding version number to your API routes so you can change APIs without breaking old clients.  
 Examples:
 
-* /v1/users
-* /v1/user/{id}
-* /v1/user/{id}/posts
+* `/v1/users`
+* `/v1/user/{id}`
+* `/v1/user/{id}/posts`
 
 The above example is of URL versioning (Most common)
 
 You can also do Header versioning  
+```
 GET /users  
 API-Version: 1
+```
 
 And Query versioning  
-/users?version=1
+`/users?version=1`
 
 ### Route Deprecation
 

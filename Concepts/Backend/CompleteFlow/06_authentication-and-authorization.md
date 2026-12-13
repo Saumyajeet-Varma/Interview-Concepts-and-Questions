@@ -79,7 +79,7 @@ Used for:
 Client sends:
 
 * API key through header
-* X-api-key: xyz123
+* `X-api-key: xyz123`
 
 Server:
 
@@ -125,14 +125,14 @@ JWT has 3 parts:
 
 * Header
     * Contains algorithm info
-    * { “alg”: “HS256”, “typ”: “JWT” }
+    * `{ “alg”: “HS256”, “typ”: “JWT” }`
 * Payload
     * Contains user data (claims)
-    * { “user\_id”: 10, “email”: “samm@test.com”, “exp”: “3600” }
+    * `{ “user\_id”: 10, “email”: “samm@test.com”, “exp”: “3600” }`
 * Signature
     * Server signs token
     * This prevents tampering
-    * HMACSHA256(base64(header) \+ “.” \+ base64(payload), secret)
+    * `HMACSHA256(base64(header) \+ “.” \+ base64(payload), secret)`
 
 ### JWT Authentication Flow
 

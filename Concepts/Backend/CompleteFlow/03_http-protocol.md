@@ -85,10 +85,10 @@ Easy trick to remember: All People Seem To Need Data Processing.
 ### Full Data Flow
 
 Sender side:   
-`Application → Presentation → Session → Transport → Network → Data Link → Physical`
+Application → Presentation → Session → Transport → Network → Data Link → Physical
 
 Receiver side:  
-`Physical → Data Link → Network → Transport → Session → Presentation → Application`
+Physical → Data Link → Network → Transport → Session → Presentation → Application
 
 # **HTTP Versions Overview**
 
