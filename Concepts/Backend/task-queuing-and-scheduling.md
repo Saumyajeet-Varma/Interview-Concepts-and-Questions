@@ -6,6 +6,10 @@ Instead of executing every task immediately when a request arrives, the system p
 
 This helps handle large workloads, improve system reliability, and prevent services from becoming overloaded.
 
+**Enqueue**: Pushing a new item into the queue.
+
+**Dequeue**: Taking an item out of the queue.
+
 **Example**
 
 Suppose an e-commerce application like Flipkart needs to perform the following operations when a user places an order:
@@ -422,6 +426,13 @@ Capture Payment        Send SMS
 | Fan-out/Fan-in    | Multiple tasks execute in parallel, then combine |
 | Conditional Group | Tasks execute depending on a condition           |
 
+### Types of Tasks
+
+- **One-off tasks**: Something happens in the request-response lifecycle, and you want to trigger a single background function. 
+- **Recurring tasks**: Tasks executed periodically at fixed intervals.
+- **Chain tasks**: Tasks with a parent-child relationship - a girarchy. A child task can only be triggered after its parent task completes successfully. That's what "chain" means - trigger only when the parent is done or successful.
+- **Batch tasks**: One task triggers many tasks. Example: Mass report delivery, "Delete account" in a SaaS.
+
 ## Retries in Task Queues
 
 Retries in task queues refer to the process of executing a failed task again in an attempt to complete it successfully.
@@ -545,3 +556,43 @@ The maximum retry count helps control resource usage and prevents infinite execu
 | Task is executed again           | Task is isolated for investigation                 |
 | Can happen automatically         | Often requires monitoring or manual intervention   |
 
+## Design Consideration
+
+These are the things you must account for when working with task queues at scale - thousands of users, a large platform.
+
+### Idempotency
+
+Design tasks so they can be safely executed multiple times without causing side effects.
+
+Why: retries are guaranteed to happen. If a task half-completed and then failed, the retry must not double-apply its effects.
+
+Concrete example from the delete-account task: you're walking the user's entities and removing them or setting them to null. Wrap all of that in a single transaction. If something fails partway — a database error, an external API call fetching user data, anything — you can perform a custom (manual) rollback. Then, when the queue retries, the task starts from scratch at 0% completion with no leftover damage
+
+### Error Handling
+
+Have robust and extensive error handling in place — especially important in task management systems, because everything happens in a different process. You must not miss bottlenecks or edge cases. Specifically: catch errors, log them, and retry failed tasks.
+
+### Monitoring
+
+You need a complete view of your task system's status at all times. Track:
+- How many tasks are currently in the queue
+- How many succeeded
+- How many failed
+- What the dominant reasons for failure are — external service? internal error ?
+
+Tooling named: Prometheus for metrics and Grafana for dashboards. The technique is metrics instrumentation - whenever an event/trigger happens, emit a new metric and push it into a metrics stack, then visualize it. Metrics also need persistence to disk and replication.
+
+### Scalability
+
+Design so you can scale consumers horizontally. If your user base spikes and doubles, you should be able to add more consumer nodes - not rewrite anything - so processing stays as responsive as before.
+
+### Ordering
+
+If your tasks must execute in a specific order, verify that your library, framework, or task queue actually supports ordered delivery. Not all do.
+
+### Rate limiting
+
+If your tasks call external services, implement proper rate limiting. Reasons:
+- To avoid overloading the third-party service
+- Those services charge you per API call
+- They impose their own rate limits, which you must stay under
