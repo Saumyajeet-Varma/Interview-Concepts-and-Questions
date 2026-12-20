@@ -99,15 +99,15 @@ These metrics help in measure cache effectiveness
 
 **Hit Ratio:**
 
-\[
+$$
 \text{Hit Ratio} = \frac{\text{Cache Hits}}{\text{Total Requests}} \times 100
-\]
+$$
 
 **Miss Ratio:**
 
-\[
+$$
 \text{Miss Ratio} = \frac{\text{Cache Misses}}{\text{Total Requests}} \times 100
-\]
+$$
 
 Example:
 
@@ -116,13 +116,13 @@ Suppose an application receives 10,000 cache requests.
 - Cache hits = 8,000
 - Cache misses = 2,000
 
-\[
+$$
 \text{Hit Ratio} = \frac{8000}{10000} \times 100 = 80\%
-\]
+$$
 
-\[
+$$
 \text{Miss Ratio} = \frac{2000}{10000} \times 100 = 20\%
-\]
+$$
 
 An 80% hit ratio means 80% of requests were served by the cache.
 
