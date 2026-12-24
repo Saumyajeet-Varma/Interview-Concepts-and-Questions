@@ -14,6 +14,7 @@ Suppose an e-commerce application like Flipkart needs to perform the following o
 - Send an SMS notification.
 - Update analytics.
 - Generate an invoice.
+
 Payment processing may need to happen immediately, but sending emails, SMS notifications, and updating analytics can happen asynchronously.
 
 These background tasks can be placed in a task queue and processed by workers.
@@ -96,7 +97,7 @@ A scheduler manages the execution of jobs based on predefined rules such as time
 
 ## Types of Job Scheduling
 
-### Time-Based SCheduling
+### Time-Based Scheduling
 Jobs execute at a specific time or interval.
 
 Example:
@@ -165,9 +166,7 @@ A task queue system generally consists of the following components.
 
 A producer is the component that creates tasks and sends them to the queue.
 
-**Example**:
-
-An order service creates a task to send an order confirmation email.
+**Example**: An order service creates a task to send an order confirmation email.
 
 ```
 Order Service → Create Email Task
@@ -262,9 +261,7 @@ Task storage may also contain:
 
 Result storage keeps the output produced by a task.
 
-**Example**:
-
-A report generation task may store the generated report's location or a summary of its execution.
+**Example**: A report generation task may store the generated report's location or a summary of its execution.
 
 ## Dead Letter Queue (DLQ)
 
@@ -446,9 +443,7 @@ In distributed systems, tasks may fail because of temporary problems such as:
 
 Instead of permanently failing a task after the first attempt, the system can retry it.
 
-**Example**:
-
-Suppose an application needs to send an email using an external email service.
+**Example**: Suppose an application needs to send an email using an external email service.
 
 ```
 Send Email
@@ -566,11 +561,11 @@ Design tasks so they can be safely executed multiple times without causing side 
 
 Why: retries are guaranteed to happen. If a task half-completed and then failed, the retry must not double-apply its effects.
 
-Concrete example from the delete-account task: you're walking the user's entities and removing them or setting them to null. Wrap all of that in a single transaction. If something fails partway — a database error, an external API call fetching user data, anything — you can perform a custom (manual) rollback. Then, when the queue retries, the task starts from scratch at 0% completion with no leftover damage
+Concrete example from the delete-account task: you're walking the user's entities and removing them or setting them to null. Wrap all of that in a single transaction. If something fails partway - a database error, an external API call fetching user data, anything - you can perform a custom (manual) rollback. Then, when the queue retries, the task starts from scratch at 0% completion with no leftover damage
 
 ## Error Handling
 
-Have robust and extensive error handling in place — especially important in task management systems, because everything happens in a different process. You must not miss bottlenecks or edge cases. Specifically: catch errors, log them, and retry failed tasks.
+Have robust and extensive error handling in place - especially important in task management systems, because everything happens in a different process. You must not miss bottlenecks or edge cases. Specifically: catch errors, log them, and retry failed tasks.
 
 ## Monitoring
 
@@ -578,7 +573,7 @@ You need a complete view of your task system's status at all times. Track:
 - How many tasks are currently in the queue
 - How many succeeded
 - How many failed
-- What the dominant reasons for failure are — external service? internal error ?
+- What the dominant reasons for failure are - external service? internal error ?
 
 Tooling named: Prometheus for metrics and Grafana for dashboards. The technique is metrics instrumentation - whenever an event/trigger happens, emit a new metric and push it into a metrics stack, then visualize it. Metrics also need persistence to disk and replication.
 
@@ -592,7 +587,9 @@ If your tasks must execute in a specific order, verify that your library, framew
 
 ## Rate limiting
 
-If your tasks call external services, implement proper rate limiting. Reasons:
+If your tasks call external services, implement proper rate limiting. 
+
+Reasons:
 - To avoid overloading the third-party service
 - Those services charge you per API call
 - They impose their own rate limits, which you must stay under
