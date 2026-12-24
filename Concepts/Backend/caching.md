@@ -4,7 +4,7 @@ Cashing is the process of temporarily storing frequently accessed data in a fast
 
 In simple words, caching means storing a copy of frequently used data for faster access in the future.
 
-The storage location where thi data is stored is called **Cache**.
+The storage location where the data is stored is called **Cache**.
 
 **Popular Caching Technologies**: Redis, Memcached, Cloudflare CDN
 
@@ -58,7 +58,7 @@ It can happen inside an application, database, operating system, or browser.
 | In-memory Cache   | Stores data in RAM for faster access.                   |
 | Distributed Cache | Shares cached data across multiple application servers. |
 
-Example: Flipkart
+**Example**: Flipkart
 
 Suppose 10,000 users request the details of the same product.
 
@@ -66,6 +66,7 @@ Without caching:
 - Application queries the database repeatedly.
 - Database load increases.
 - Response time may increase.
+
 With caching:
 - Application fetches product details from the database once.
 - Stores them in Redis.
@@ -81,13 +82,14 @@ Network-level caching stores copies of frequently requested content at intermedi
 | Proxy Cache | Stores copies of requested web resources in a proxy server.          |
 | DNS Cache   | Temporarily stores DNS lookup results to avoid repeated DNS queries. |
 
-Example: YouTube
+**Example**: YouTube
 
 Suppose users in India watch a popular video.
 
 Without network caching:
 - Requests may repeatedly travel to the original content server.
 - Network latency can increase.
+
 With CDN caching:
 - Video content can be cached at an edge server closer to Indian users.
 - Users can receive content from a nearby server.
@@ -109,7 +111,7 @@ $$
 \text{Miss Ratio} = \frac{\text{Cache Misses}}{\text{Total Requests}} \times 100
 $$
 
-Example:
+**Example**:
 
 Suppose an application receives 10,000 cache requests.
 
@@ -126,7 +128,7 @@ $$
 
 An 80% hit ratio means 80% of requests were served by the cache.
 
-A higher hit ratio is often desirable, but it doesn't automatically mean the system is performing well. A cache might have a high hit ratio but still return outdated data or have high latency.
+> A higher hit ratio is often desirable, but it doesn't automatically mean the system is performing well. A cache might have a high hit ratio but still return outdated data or have high latency.
 
 # Levels of Caching
 
@@ -140,7 +142,7 @@ Caching can be classified by where it occurs in the system.
 | Server-side | Cache stored within or alongside backend infrastructure. | Redis, JVM cache |
 | Database-level | Cache database pages, query results, or frequently accessed data. | Database buffer pool, query cache |
 
-Client-side and server-side caching are the two main categories commonly discussed in web application development.
+> Client-side and server-side caching are the two main categories commonly discussed in web application development.
 
 # Client-Side Caching
 
@@ -240,20 +242,21 @@ A caching strategy defines **how data is loaded into the cache, how data is upda
 
 Different strategies are used depending on read frequency, write frequency, consistency requirements, and system performance.
 
-| Strategy | Read | Write | Main Advantage |
-|---|---|---|---|
-| Cache-Aside | App checks cache | App updates DB and invalidates cache | Flexible and simple |
-| Read-Through | Cache loads missing data | Separate write policy | Simplifies reads |
-| Write-Through | Read from cache | Cache and DB updated together | Better cache freshness |
-| Write-Back | Read from cache | Cache first, DB later | Faster writes |
+| Strategy      | Read                    | Write                                   | Main Advantage           |
+|---------------|-------------------------|-----------------------------------------|--------------------------|
+| Cache-Aside   | App checks cache        | App updates DB and invalidates cache    | Flexible and simple      |
+| Lazy Caching  | Loads data into cache on cache miss | Data is cached only when requested | Avoids caching unused data |
+| Read-Through  | Cache loads missing data | Separate write policy                   | Simplifies reads        |
+| Write-Through | Read from cache          | Cache and DB updated together            | Better cache freshness  |
+| Write-Back    | Read from cache          | Cache first, DB later                    | Faster writes            |
 
-# Cache-Aside Pattern
+## Cache-Aside Pattern
 
 Cache-Aside is also known as Lazy Loading in many backend caching discussions.
 
 In this pattern, **the application is responsible for checking the cache, fetching data from the database on a cache miss, and populating the cache.**
 
-## Read Flow
+### Read Flow
 
 Suppose product ID 101 is requested.
 
@@ -288,7 +291,7 @@ public Product getProduct(Long id) {
 }
 ```
 
-## Write Flow
+### Write Flow
 
 Suppose the product price changes.
 
@@ -321,7 +324,7 @@ public void updateProduct(Product product) {
 
 **Real-world use:** Product details, user profiles, product categories, and configuration data.
 
-# Lazy Caching
+## Lazy Caching
 
 Lazy caching means data is loaded into the cache only when it is first requested.
 
@@ -347,7 +350,7 @@ With lazy caching:
 
 This improves memory efficiency.
 
-## Cache Stampede
+### Cache Stampede
 
 Suppose a popular product's cache expires.
 
@@ -365,11 +368,11 @@ Solutions include:
 - Refreshing popular data before expiration.
 - Serving stale data briefly when acceptable.
 
-# Read-Through Caching
+## Read-Through Caching
 
 In Read-Through caching, the application requests data from the cache layer. If the data is missing, the cache layer itself fetches the data from the database and populates the cache.
 
-## Flow
+### Flow
 
 1. Application requests product data from cache.
 2. Cache checks whether the product exists.
@@ -378,7 +381,7 @@ In Read-Through caching, the application requests data from the cache layer. If 
 5. Cache stores the product.
 6. Cache returns the product to the application.
 
-## Difference from Cache-Aside
+### Difference from Cache-Aside
 
 | Cache-Aside | Read-Through |
 |---|---|
@@ -388,24 +391,24 @@ In Read-Through caching, the application requests data from the cache layer. If 
 
 Redis by itself does not automatically perform read-through against your relational database. Your application or a caching framework must implement that behavior.
 
-# Write-Through Caching
+## Write-Through Caching
 
 In Write-Through caching, the cache layer and the database are both updated as part of the write operation.
 
-## Flow
+### Flow
 
 1. Application requests a data update.
 2. Cache layer updates the database.
 3. Cache layer updates its cached copy.
 4. Write operation completes.
 
-## Advantages
+### Advantages
 
 - Cache is less likely to contain outdated data after a successful write.
 - Subsequent reads can use the updated cache.
 - Suitable for frequently read data that also requires reliable cache updates.
 
-## Disadvantages
+### Disadvantages
 
 - Writes can be slower.
 - Cache and database updates can still fail independently unless coordinated.
@@ -413,11 +416,11 @@ In Write-Through caching, the cache layer and the database are both updated as p
 
 > **Important:** Write-through does not automatically guarantee atomic consistency between Redis and a relational database. They are separate systems.
 
-# Write-Back Caching (Write-Behind)
+## Write-Back Caching (Write-Behind)
 
 Write-Back caching updates the cache first and writes the change to the database asynchronously later.
 
-## Flow
+### Flow
 
 1. Application updates the cache.
 2. Cache acknowledges the write.
@@ -430,13 +433,13 @@ Suppose a service receives 10,000 counter updates.
 
 Instead of writing every update directly to the database, the system may accumulate or batch updates and persist them later.
 
-## Advantages
+### Advantages
 
 - Faster write response times.
 - Can reduce database write volume.
 - Useful for high-throughput workloads.
 
-## Disadvantages
+### Disadvantages
 
 - Data can be lost if cache changes are not safely persisted and the cache fails.
 - Database may temporarily contain stale values.
@@ -449,20 +452,6 @@ Instead of writing every update directly to the database, the system may accumul
 Cache expiration means cached data becomes invalid after a specified period.
 
 This is commonly implemented using TTL.
-
-## TTL — Time To Live
-
-TTL specifies how long a cache entry is allowed to remain valid.
-
-Example:
-
-```text
-Key: product:101
-Value: {name: "Laptop", price: 60000}
-TTL: 300 seconds
-```
-
-After 300 seconds, the entry expires and is no longer available as a valid cache entry.
 
 ## Why Do We Need Expiration?
 
@@ -485,6 +474,20 @@ SET product:101 "Laptop" EX 300
 ```
 
 This stores the value with a 300-second expiration.
+
+## TTL — Time To Live
+
+TTL specifies how long a cache entry is allowed to remain valid.
+
+Example:
+
+```text
+Key: product:101
+Value: {name: "Laptop", price: 60000}
+TTL: 300 seconds
+```
+
+After 300 seconds, the entry expires and is no longer available as a valid cache entry.
 
 ## TTL Use Cases
 
@@ -747,7 +750,7 @@ Examples:
 - MySQL InnoDB Buffer Pool.
 - PostgreSQL shared buffers.
 
-## 14.2 Query Result Caching
+## Query Result Caching
 
 Query result caching stores the result of an expensive query so it can be reused.
 
@@ -783,7 +786,7 @@ If the product is cached, no SQL query is required.
 | Main purpose | Reduce database I/O | Reduce database requests and application latency |
 | Example | InnoDB Buffer Pool | Redis |
 | Managed by | Database engine | Application and Redis configuration |
-| SQL query avoided? | Not necessarily | Usually yes on a cache hit |
+| SQL query avoided ? | Not necessarily | Usually yes on a cache hit |
 
 # Session Caching
 
@@ -866,14 +869,14 @@ Suppose categories rarely change.
 
 ## API Caching Considerations
 
-- HTTP method and cacheability.
-- Query parameters.
-- Authentication.
-- User-specific data.
-- Cache-Control headers.
-- TTL.
-- Cache invalidation.
-- Response consistency.
+- HTTP method and cacheability
+- Query parameters
+- Authentication
+- User-specific data
+- Cache-Control headers
+- TTL
+- Cache invalidation
+- Response consistency
 
 > **Important:** API caching must account for the request's identity and parameters. A response for one user must not be served to another user if the data is private or personalized.
 
@@ -1059,71 +1062,3 @@ ZREVRANGE leaderboard 0 9 WITHSCORES
 ```
 
 This can be used to retrieve the top 10 users by score.
-
-# How All These Topics Fit Together
-
-This is the conceptual hierarchy.
-
-```text
-Caching Fundamentals
-    |
-    |-- Cache Hit
-    |-- Cache Miss
-    |-- Hit Ratio
-    |
-    v
-Levels of Caching
-    |
-    |-- Hardware
-    |-- Client-Side
-    |-- Network-Level
-    |-- Server-Side
-    |-- Database-Level
-    |
-    v
-Caching Strategies
-    |
-    |-- Cache-Aside
-    |      |
-    |      |-- Lazy Loading
-    |
-    |-- Read-Through
-    |-- Write-Through
-    |-- Write-Back
-    |
-    v
-Cache Lifecycle and Management
-    |
-    |-- TTL / Expiration
-    |-- Eviction
-    |      |-- No Eviction
-    |      |-- LRU
-    |      |-- LFU
-    |
-    |-- Validation
-    |-- Invalidation
-    |
-    v
-Caching Use Cases
-    |
-    |-- DB Caching
-    |-- Session Caching
-    |-- API Caching
-    |
-    v
-Redis
-    |
-    |-- Data Structures
-    |-- Memory Management
-    |-- Expiration
-    |-- Eviction
-    |-- Persistence
-    |
-    v
-Backend Implementation
-    |
-    |-- Java
-    |-- Spring Boot
-    |-- Redis
-    |-- SQL Database
-```
