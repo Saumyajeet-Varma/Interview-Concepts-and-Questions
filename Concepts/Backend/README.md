@@ -195,27 +195,106 @@
     - [ ] Different layers of request cycle
     - [ ] Separation of concern
 - [ ] Caching
-    - [ ] What is caching and the need of caching ?
-    - [ ] Types of caching
-    - [ ] Client side caching and Server side caching
-    - [ ] Caching strategies
-    - [ ] Cache eviction strategies
-    - [ ] Caching validation
-    - [ ] Level of caching
-    - [ ] DB Caching
-    - [ ] Cache hit and miss ratio
+    - [x] Why do we need caching ?
+    - [x] Types of caching
+    - [ ] Categories of caching
+        - [x] Hardware-level caching
+        - [x] Software-level caching
+        - [ ] Network-level caching
+            - [ ] CDN caching
+            - [ ] DNS caching
+    - [x] Cache hit and miss ratio
+    - [x] Levels of caching
+    - [x] Client side caching
+        - [x] How it works
+        - [x] Advantages
+        - [x] HTTP caching headers
+    - [x] Server side caching
+        - [x] How it works
+        - [x] Client-side vs Server-side caching
+    - [x] Caching strategies
+        - [x] Cache-Aside pattern
+        - [x] Lazy caching
+        - [x] Read-Through caching
+        - [x] Write-Thorugh caching
+        - [x] Write-Back caching (Write-Behind)
+    - [x] Cache expiration
+        - [x] Why do we need expiration ?
+        - [x] TTL
+    - [x] Cache eviction strategies
+        - [x] No eviction
+        - [x] LRU
+        - [x] LFU
+        - [x] LRU vs LFU
+        - [x] TTL
+        - [x] Redis eviction policies
+    - [x] Caching validation and invalidation
+        - [x] Cache validation
+        - [x] Cache invalidation
+        - [x] Validation vs Invalidation
+        - [x] Common ivalidation techniques
+        - [x] Cache consistency problem
+    - [x] DB caching
+        - [x] Database buffer pool
+        - [x] Query result caching
+        - [x] Application-level database cache
+        - [x] Database cache vs Redis cache
+    - [x] Session caching
+        - [x] How it works ?
+        - [x] Why redis is useful for session caching
+    - [x] API caching
+        - [x] API caching locations
+        - [x] API caching considerations
+    - [x] Redis - complete explanation
+        - [x] What is Redis ?
+        - [x] Why is Redis fast ?
+        - [x] Redis architecture
+        - [x] How Redis works internally ?
+        - [x] Redis data structures
 - [ ] Transactional emails
     - [ ] What are transactional emails ?
     - [ ] Common use cases
     - [ ] Anatomy of transactional emails
     - [ ] Dynamic parameters to make it personalised
-- [ ] Task queuing and scheduling
-    - [ ] Use of task queuing
-    - [ ] Job scheduling
-    - [ ] Components of task queue
-    - [ ] Flow of a task dependency
-    - [ ] Task groups
-    - [ ] Retries in task queues
+- [x] Task queuing and scheduling
+    - [x] Use of task queuing
+        - [x] Asynchronous processing
+        - [x] Load management
+        - [x] Improved reliability
+        - [x] Scalability
+        - [x] Workload isolation
+        - [x] Common use-cases
+    - [x] Job scheduling
+        - [x] Types of Job scheduling
+        - [x] Scheduler vs Task queue
+    - [x] Components of task queue
+        - [x] Producer
+        - [x] Task queue
+        - [x] Message broker
+        - [x] Worker
+        - [x] Scheduler
+        - [x] Task storage
+        - [x] Result storage
+        - [x] Dead Letter Queue (DLQ)
+    - [x] Flow of a task dependency
+        - [x] Parallel task dependency
+        - [x] Dependency types
+        - [x] Directed Acyclic Graph (DAG)
+    - [x] Task groups
+        - [x] Benefits of task groups
+        - [x] Common task group execution patterns
+        - [x] Types of tasks
+    - [x] Retries in task queues
+        - [x] Retry strategies
+        - [x] Maximum retry limit
+        - [x] Retry vs Dead Letter Queue
+    - [x] Design consideration
+        - [x] Idempotency
+        - [x] Error handling
+        - [x] Monitoring
+        - [x] Scalability
+        - [x] Ordering
+        - [x] Rate limiting
 - [ ] Elasticsearch
     - [ ] Why use elasticsearch ?
     - [ ] Use cases of elasticsearch

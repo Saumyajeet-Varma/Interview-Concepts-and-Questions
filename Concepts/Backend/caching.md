@@ -489,7 +489,7 @@ TTL: 300 seconds
 
 After 300 seconds, the entry expires and is no longer available as a valid cache entry.
 
-## TTL Use Cases
+### TTL Use Cases
 
 | Data | Example TTL |
 |---|---|
