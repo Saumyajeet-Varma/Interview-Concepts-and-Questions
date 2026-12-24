@@ -6,10 +6,6 @@ Instead of executing every task immediately when a request arrives, the system p
 
 This helps handle large workloads, improve system reliability, and prevent services from becoming overloaded.
 
-**Enqueue**: Pushing a new item into the queue.
-
-**Dequeue**: Taking an item out of the queue.
-
 **Example**
 
 Suppose an e-commerce application like Flipkart needs to perform the following operations when a user places an order:
@@ -160,6 +156,10 @@ A task queue system generally consists of the following components.
 - Task Storage
 - Result Storage
 - Dead Letter Queue (DLQ)
+
+**Enqueue**: Pushing a new item into the queue.
+
+**Dequeue**: Taking an item out of the queue.
 
 ## Producer
 
