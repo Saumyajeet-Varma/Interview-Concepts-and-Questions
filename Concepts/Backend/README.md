@@ -111,10 +111,8 @@
     - [ ] MVC Architecture
     - [ ] Modular Architecture
     - [x] Middlewares
-    - [x] next in Middlewares
-    - [x] Types of Middlewares
-        - [x] Security middleware
-        - [x] Logging middleware
+        - [x] `next` in Middlewares
+        - [x] Types of Middlewares
     - [x] Request context
         - [x] Why not use Global variables ?
 - [x] REST Architecture

@@ -1,10 +1,9 @@
-# **Validation**
+# Validation
 
 Validation checks whether incoming data follows rules.  
 We reject request if validation fails.
 
 **Common validation checks:**
-
 * Required field
 * Type checking (String, Number)
 * Format (Email, Phone)
@@ -13,18 +12,17 @@ We reject request if validation fails.
 * Enum
 * Custom rules
 
-# **Transformation**
+# Transformation
 
 Transformation changes data into a usable format.  
 We accept request but modify values.
 
 **Common transformation:**
-
 * Trim email
 * Lowercase email
 * Convert age to number
 
-# **Validation vs Transformation**
+# Validation vs Transformation
 
 | Validation | Transformation |
 | :---- | :---- |
@@ -33,22 +31,22 @@ We accept request but modify values.
 | Returns error | Returns modified data |
 | “Is it valid ?” | “Correct it” |
 
-# **Client side Process and Server side Process**
+# Client side Process and Server side Process
 
-### Client side validations
+## Client side validations
 
 Validations done in the browser before sending request are client side validations.  
-Purpose:
 
+Purpose:
 * Better UX (Instant feedback)
 * Reduce unnecessary API calls
 * Faster response
 
-### Server side validations
+## Server side validations
 
-Validation done after the request reaches the server are server side validations.  
+Validation done after the request reaches the server are server side validations.
+  
 Why ? Because client side validation can be bypassed:
-
 * Disable JS
 * Use Postman
 * Curl request
@@ -57,11 +55,11 @@ Why ? Because client side validation can be bypassed:
 
 So server must validate again, for security purpose and to maintain data integrity
 
-### Server side Transformations
+## Server side Transformations
 
 Server normalizes data before processing
 
-### Client side vs Server side validation
+## Client side vs Server side validation
 
 | Client side validation | Server side validation |
 | :---- | :---- |
@@ -71,7 +69,7 @@ Server normalizes data before processing
 | Can be bypassed | Cannot be bypassed |
 | Runs in browser | Runs in backend |
 
-### Complete flow
+## Complete flow
 
 1. User input
 2. Client side validation

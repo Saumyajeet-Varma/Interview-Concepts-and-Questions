@@ -1,9 +1,8 @@
-# **API**
+# API
 
 An API (Application Programming Interface) is basically a bridge that allows two software systems to communicate with each other.
 
 Simple Analogy (Restaurant):
-
 * You (client) wants food
 * Kitchen (server) prepares food
 * Waiter takes your order (request) and brings back the food (response)
@@ -11,39 +10,36 @@ Simple Analogy (Restaurant):
 The waiter is the API.
 
 What API defines in tech terms:
-
 * What requests you can make (endpoints)
 * How to make them (methods like `GET`, `POST`)
 * What you’ll get back (response format like JSON)
 
-# **Types of APIs**
+# Types of APIs
 
-### REST (Representational State Transfer)
+## REST (Representational State Transfer)
 
 Everything is a resource, accessed via URLs  
-**Key Characteristics:**
 
+**Key Characteristics:**
 * Stateless (server doesn’t remember the client)
 * Uses HTTP methods (`GET`, `POST`, `PUT`, `DELETE`)
 * Typically JSON
 
 **Examples**:
-
 * `/users/10`
 * `/products/21`
 
 **When to use:**
-
 * Standard web apps
 * CRUD systems (which is 80% of apps)
 
 This is the default choice as a developer.
 
-### SOAP (Simple Object Access Protocol)
+## SOAP (Simple Object Access Protocol)
 
 Strict protocol using XML messages  
-**Key Characteristics:**
 
+**Key Characteristics:**
 * Heavy and structures
 * Uses WSDL (contract definition)
 * Built-in security standards
@@ -59,17 +55,16 @@ Strict protocol using XML messages
 ```
 
 **When to use:**
-
 * Banking systems
 * Enterprise legacy systems
 
 Honestly, you’ll rarely choose this yourself.
 
-### GraphQL
+## GraphQL
 
 Client asks for exact data it needs  
-**Key characteristics:**
 
+**Key characteristics:**
 * Single endpoint (`/graphql`)
 * Flexible queries
 * Avoids over-fetching / under-fetching
@@ -86,17 +81,16 @@ query {
 ```
 
 **When to use:**
-
 * Complex frontend (React apps, dashboards)
 * Multiple related data sources
 
 Great for your kind of projects (React \+ APIs).
 
-### gRPC
+## gRPC
 
 High-performance communication using **Protocol Buffers**  
-**Key characteristics:**
 
+**Key characteristics:**
 * Binary (faster than JSON)
 * Strongly types
 * Supports streaming
@@ -110,27 +104,25 @@ service UserService {
 ```
 
 **When to use:**
-
 * Microservices communication
 * High-performance systems
 
 Used heavily in companies like Google.
 
-### Websockets (Event-driven / Real-time)
+## Websockets (Event-driven / Real-time)
 
-Persistent connection for real-time data  
+Persistent connection for real-time data
+  
 **Key characteristics:**
-
 * Bi-directional communication’
 * No repeated HTTP requests
 * Low latency
 
 **When to use:**
-
 * Chat Apps
 * Live dashboards
 
-### Comparison Snapshot of all APIs
+## Comparison Snapshot of all APIs
 
 | Architecture | Style | Best for |
 | :---- | :---- | :---- |
@@ -140,49 +132,49 @@ Persistent connection for real-time data
 | gRPC | High-performance | Microservices |
 | WebSockets | Real-time | Live apps |
 
-# **Why the name REST ?**
+# Why the name REST ?
 
 The name REST (Representational State Transfer) sounds fancy, but it is actually very literal once you break it down
 
-### Representational
+## Representational
 
 You never get the actual resource from the server.  
 You get a representation of it.  
 The JSON client receives is actually a representation of the real data.
 
-### State
+## State
 
 This is about the state of the resource, not the server session.  
-Example:
 
+Example:
 * `/users/10` \- user exists with the name “Samm”
 * After update \- name becomes “Saumyajeet”
 
 The state of the resource has changed.
 
-### Transfer
+## Transfer
 
 Client and server transfer representations back and forth
 
-# **The 6 REST Constraints**
+# The 6 REST Constraints
 
-### Client-Server Separation
+## Client-Server Separation
 
 Frontend and backend are independent systems; Client handles UI and backend handles data and logic.  
 You can swap frontend without changing backend.
 
-### Statelessness
+## Statelessness
 
 Every request must contain all the information needed  
 Server doesn’t remember previous requests  
 Easy scaling and No session headaches.
 
-### Cacheable
+## Cacheable
 
 Responses should say whether they can be cached  
 Reduces server load and Improves performance.
 
-### Uniform Interface
+## Uniform Interface
 
 This is where most devs mess up  
 It has 4 sub-parts:
@@ -210,26 +202,24 @@ It has 4 sub-parts:
     }
     ```
 
-### Layered System
+## Layered System
 
 Client doesn’t know if it is talking to:
-
 * Actual server
 * Proxy
 * Load balancer
 * Cache layer
 
 Why it matters:
-
 * Security
 * Scalability
 
-### Code on Demand (Optional)
+## Code on Demand (Optional)
 
 Server can send executable code (like JS)  
 Rarely used in APIs, more relevant to web
 
-# **Naming Conventions**
+# Naming Conventions
 
 * Use nouns, not verbs
 * Use plural resource names

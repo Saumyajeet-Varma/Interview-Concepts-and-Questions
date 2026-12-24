@@ -1,4 +1,4 @@
-# **Routing**
+# Routing
 
 Routing means deciding where a request should go.  
 It maps a URL \+ HTTP method to a specific handler/function.  
@@ -8,53 +8,51 @@ Example:
 `GET /users`  
 Routing decides get the data from `/users` path
 
-# **Types of Routing**
+# Types of Routing
 
-### Static Routing
+## Static Routing
 
-Fixed path  
+Fixed path
+  
 Examples:
-
 * `/users`
 * `/about`
 * `/contact`
 * `/login`
 * `/logout`
 
-### Dynamic Routing
+## Dynamic Routing
 
 Uses variables  
-Example:
 
+Example:
 * `/user/{id}`
     * Here id is the variable, it can be 1, 2, 10, anything.
     * These variables are called path params (parameters).
 
-### Query Routing
+## Query Routing
 
 It uses query parameters.  
-Example:
 
+Example:
 * `/users?role=admin\&active=true`
     * Here `role=admin` and `active=true` are query params (parameters).
     * Written after `?` and separated by `&`
 
-# **Why Routing is needed ?**
+# Why Routing is needed ?
 
 Without routing:
-
 * Server won't know what to run
 * All requests hit same code
 * No structure
 
 Routing gives:
-
 * Clean API
 * Organised backend
 * RESTful endpoints
 * Scalable architecture
 
-# **Catch-All Route**
+# Catch-All Route
 
 Catch-all route is a route that matches everything that wasn’t matched before.
 
@@ -66,11 +64,11 @@ No route exists, hence the catch-all route handles it.
 Example URL:  
 `GET \*` or `/\*`
 
-# **Route Versioning**
+# Route Versioning
 
 Route versioning means adding version number to your API routes so you can change APIs without breaking old clients.  
-Examples:
 
+Examples:
 * `/v1/users`
 * `/v1/user/{id}`
 * `/v1/user/{id}/posts`
@@ -86,7 +84,7 @@ API-Version: 1
 And Query versioning  
 `/users?version=1`
 
-### Route Deprecation
+## Route Deprecation
 
 Deprecation means this route still works but will be removed soon.  
 You warn developers to stop using the old version and use the new version.
