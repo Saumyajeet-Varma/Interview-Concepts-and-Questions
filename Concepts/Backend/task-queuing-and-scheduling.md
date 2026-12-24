@@ -43,7 +43,7 @@ These background tasks can be placed in a task queue and processed by workers.
        Task Result
 ```
 
-#### Key benefits:
+### Key benefits:
 - Handles large numbers of tasks efficiently.
 - Separates task creation from task execution.
 - Supports asynchronous processing.
@@ -51,37 +51,37 @@ These background tasks can be placed in a task queue and processed by workers.
 - Allows horizontal scaling by adding more workers.
 - Helps manage workload during traffic spikes.
 
-## Use of Task Queuing
+# Use of Task Queuing
 
 Task queuing is useful when a task does not need to be completed immediately as part of the user's request.
 
 It allows the application to accept a request quickly and process the remaining work in the background.
 
-### Asynchronous Processing
+## Asynchronous Processing
 
 Tasks can execute in the background without blocking the main application.
 
 **Example**: After placing an order, the user receives an immediate confirmation while the email is sent asynchronously.
 
-### Load Management
+## Load Management
 
 When many requests arrive simultaneously, tasks can wait in a queue instead of overwhelming the application.
 
 **Example**: During a major sale, thousands of orders generate notification tasks. The queue stores them until workers can process them.
 
-### Improved Reliability
+## Improved Reliability
 
 If a worker fails while executing a task, the system can retry the task or assign it to another worker.
 
-### Scalability
+## Scalability
 
 More workers can be added to process tasks faster when the workload increases.
 
-### Workload Isolation
+## Workload Isolation
 
 Slow background operations do not directly affect the response time of the main application.
 
-### Common Use cases
+## Common Use cases
 
 | Use Case         | Background Task                           |
 |------------------|-------------------------------------------|
@@ -92,15 +92,15 @@ Slow background operations do not directly affect the response time of the main 
 | Data Engineering | Processing large datasets                 |
 | Notifications    | Sending emails, SMS, and push notifications |
 
-## Job Scheduling
+# Job Scheduling
 
 Job scheduling is the process of deciding when a task should execute, how frequently it should execute, and under what conditions it should execute.
 
 A scheduler manages the execution of jobs based on predefined rules such as time, priority, dependencies, or system availability.
 
-### Types of Job Scheduling
+## Types of Job Scheduling
 
-#### Time-Based SCheduling
+### Time-Based SCheduling
 Jobs execute at a specific time or interval.
 
 Example:
@@ -108,7 +108,7 @@ Example:
 - Run a database backup every night.
 - Delete expired sessions every hour.
 
-#### Periodic Scheduling
+### Periodic Scheduling
 Jobs execute repeatedly after a fixed interval.
 
 **Example**
@@ -117,7 +117,7 @@ Every 5 minutes:
     Check pending payments
 ```
 
-#### Event-Based Scheduling
+### Event-Based Scheduling
 Jobs execute when a particular event occurs.
 
 **Example**
@@ -126,7 +126,7 @@ When a new order is placed:
     Schedule invoice generation
 ```
 
-#### Dependency-Based Scheduling
+### Dependency-Based Scheduling
 A job executes only after its required preceding jobs are completed.
 
 **Example**
@@ -140,7 +140,7 @@ Process Data
 Generate Report
 ```
 
-### Scheduler vs Task Queue
+## Scheduler vs Task Queue
 
 | Task Queue                         | Job Scheduler                         |
 |------------------------------------|---------------------------------------|
@@ -149,7 +149,7 @@ Generate Report
 | Workers consume tasks              | Scheduler triggers or dispatches jobs |
 | Example: RabbitMQ                  | Example: Quartz Scheduler             |
 
-## Components of a Task Queue
+# Components of a Task Queue
 
 A task queue system generally consists of the following components.
 - Producer
@@ -161,7 +161,7 @@ A task queue system generally consists of the following components.
 - Result Storage
 - Dead Letter Queue (DLQ)
 
-### Producer
+## Producer
 
 A producer is the component that creates tasks and sends them to the queue.
 
@@ -173,7 +173,7 @@ An order service creates a task to send an order confirmation email.
 Order Service → Create Email Task
 ```
 
-### Task Queue
+## Task Queue
 
 A task queue stores tasks until they are ready to be processed by workers.
 
@@ -191,7 +191,7 @@ Queue:
     Task 3: Send SMS
 ```
 
-### Message Broker
+## Message Broker
 
 A message broker manages the communication between producers and consumers and helps deliver messages or tasks.
 
@@ -208,7 +208,7 @@ It may support:
 - Apache Kafka
 - Redis
 
-### Worker
+## Worker
 
 A worker is a process or service responsible for executing tasks taken from the queue
 
@@ -222,7 +222,7 @@ Worker 3 → Send SMS
 
 Multiple workers can process different tasks simultaneously.
 
-### Scheduler
+## Scheduler
 
 The scheduler determines when a task should be executed.
 
@@ -235,7 +235,7 @@ Schedule:
     Send reminder at 10:00 AM tomorrow
 ```
 
-### Task Storage
+## Task Storage
 
 Task storage maintains task information and execution status.
 
@@ -258,7 +258,7 @@ Task storage may also contain:
 - Retry count.
 - Error information.
 
-### Result Sotrage
+## Result Sotrage
 
 Result storage keeps the output produced by a task.
 
@@ -266,7 +266,7 @@ Result storage keeps the output produced by a task.
 
 A report generation task may store the generated report's location or a summary of its execution.
 
-### Dead Letter Queue (DLQ)
+## Dead Letter Queue (DLQ)
 
 A Dead Letter Queue stores tasks that have failed repeatedly and cannot be processed successfully.
 
@@ -290,7 +290,7 @@ Retry 3 → Failed
 Dead Letter Queue
 ```
 
-## Flow of Task Dependency
+# Flow of Task Dependency
 
 Task dependency refers to a relationship in which one task must be completed before another task can begin.
 
@@ -324,7 +324,7 @@ The dependencies are:
    Send Shipping Notification
 ```
 
-### Parallel Task Dependencies
+## Parallel Task Dependencies
 
 Not all tasks need to execute sequentially.
 
@@ -348,7 +348,7 @@ These tasks can execute in parallel.
           Prepare Shipment
 ```
 
-### Dependency Types
+## Dependency Types
 
 | Type        | Description                                              |
 |-------------|----------------------------------------------------------|
@@ -358,7 +358,7 @@ These tasks can execute in parallel.
 | Fan-out     | One task triggers multiple tasks                         |
 | Fan-in      | Multiple tasks must complete before the next task starts |
 
-### Directed Acyclic Graph (DAG)
+## Directed Acyclic Graph (DAG)
 
 A DAG is a graph used to represent task dependencies.
 - Nodes represent tasks.
@@ -377,7 +377,7 @@ Task C ──→ Task D
 
 DAG-based execution is commonly used in data pipelines, workflow engines, and distributed job processing systems.
 
-## Task Groups
+# Task Groups
 
 A task group is a collection of related tasks that are managed or executed together as part of a larger workflow.
 
@@ -410,14 +410,14 @@ Capture Payment        Send SMS
            Prepare Shipment
 ```
 
-### Benefits of Task Groups
+## Benefits of Task Groups
 - **Logical Organization**: Related tasks are grouped together for easier management.
 - **Parallel Execution**: Independent tasks within a group can execute simultaneously.
 - **Dependency Management**: The system can define dependencies between groups.
 - **Monitoring**: The execution status of a group can be tracked.
 - **Failure Handling**: The system can define how failures in one task affect the rest of the group.
 
-### Common Task Group Execution Patterns
+## Common Task Group Execution Patterns
 
 | Pattern           | Description                                      |
 |-------------------|--------------------------------------------------|
@@ -426,14 +426,14 @@ Capture Payment        Send SMS
 | Fan-out/Fan-in    | Multiple tasks execute in parallel, then combine |
 | Conditional Group | Tasks execute depending on a condition           |
 
-### Types of Tasks
+## Types of Tasks
 
 - **One-off tasks**: Something happens in the request-response lifecycle, and you want to trigger a single background function. 
 - **Recurring tasks**: Tasks executed periodically at fixed intervals.
 - **Chain tasks**: Tasks with a parent-child relationship - a girarchy. A child task can only be triggered after its parent task completes successfully. That's what "chain" means - trigger only when the parent is done or successful.
 - **Batch tasks**: One task triggers many tasks. Example: Mass report delivery, "Delete account" in a SaaS.
 
-## Retries in Task Queues
+# Retries in Task Queues
 
 Retries in task queues refer to the process of executing a failed task again in an attempt to complete it successfully.
 
@@ -468,9 +468,9 @@ Task Completed
 
 > The task is marked as completed once an attempt succeeds.
 
-### Retry Strategies
+## Retry Strategies
 
-#### Immediate Retry
+### Immediate Retry
 
 The task is retried immediately after failure.
 
@@ -483,7 +483,7 @@ Use case: Temporary errors that are likely to disappear quickly.
 
 Problem: Repeated immediate retries can overload an already struggling service.
 
-#### Fixed Delay Retry
+### Fixed Delay Retry
 
 The system waits for a fixed amount of time before retrying.
 
@@ -497,7 +497,7 @@ Attempt 3
 
 Use case: Services that need a short recovery period.
 
-#### Exponential Backoff
+### Exponential Backoff
 
 The waiting time increases exponentially after each failure.
 
@@ -519,7 +519,7 @@ Use case: External APIs, distributed services, and network operations.
 
 It reduces unnecessary requests to an overloaded service.
 
-#### Exponential Backoff with Jitter
+### Exponential Backoff with Jitter
 Jitter introduces a random variation into the retry delay.
 
 ```
@@ -531,7 +531,7 @@ Retry 4 → 7.6 seconds
 
 This prevents many workers from retrying simultaneously and overwhelming the same service.
 
-### Maximum Retry Limit
+## Maximum Retry Limit
 
 A task should not retry indefinitely.
 
@@ -547,7 +547,7 @@ Move Task to Dead Letter Queue
 
 The maximum retry count helps control resource usage and prevents infinite execution loops.
 
-### Retry vs Dead Letter Queue
+## Retry vs Dead Letter Queue
 
 | Retry                            | Dead Letter Queue                                  |
 |----------------------------------|----------------------------------------------------|
@@ -556,11 +556,11 @@ The maximum retry count helps control resource usage and prevents infinite execu
 | Task is executed again           | Task is isolated for investigation                 |
 | Can happen automatically         | Often requires monitoring or manual intervention   |
 
-## Design Consideration
+# Design Consideration
 
 These are the things you must account for when working with task queues at scale - thousands of users, a large platform.
 
-### Idempotency
+## Idempotency
 
 Design tasks so they can be safely executed multiple times without causing side effects.
 
@@ -568,11 +568,11 @@ Why: retries are guaranteed to happen. If a task half-completed and then failed,
 
 Concrete example from the delete-account task: you're walking the user's entities and removing them or setting them to null. Wrap all of that in a single transaction. If something fails partway — a database error, an external API call fetching user data, anything — you can perform a custom (manual) rollback. Then, when the queue retries, the task starts from scratch at 0% completion with no leftover damage
 
-### Error Handling
+## Error Handling
 
 Have robust and extensive error handling in place — especially important in task management systems, because everything happens in a different process. You must not miss bottlenecks or edge cases. Specifically: catch errors, log them, and retry failed tasks.
 
-### Monitoring
+## Monitoring
 
 You need a complete view of your task system's status at all times. Track:
 - How many tasks are currently in the queue
@@ -582,15 +582,15 @@ You need a complete view of your task system's status at all times. Track:
 
 Tooling named: Prometheus for metrics and Grafana for dashboards. The technique is metrics instrumentation - whenever an event/trigger happens, emit a new metric and push it into a metrics stack, then visualize it. Metrics also need persistence to disk and replication.
 
-### Scalability
+## Scalability
 
 Design so you can scale consumers horizontally. If your user base spikes and doubles, you should be able to add more consumer nodes - not rewrite anything - so processing stays as responsive as before.
 
-### Ordering
+## Ordering
 
 If your tasks must execute in a specific order, verify that your library, framework, or task queue actually supports ordered delivery. Not all do.
 
-### Rate limiting
+## Rate limiting
 
 If your tasks call external services, implement proper rate limiting. Reasons:
 - To avoid overloading the third-party service
