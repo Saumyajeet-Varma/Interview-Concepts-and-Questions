@@ -8,7 +8,7 @@ The storage location where thi data is stored is called **Cache**.
 
 **Popular Caching Technologies**: Redis, Memcached, Cloudflare CDN
 
-### Why do we need Caching ?
+## Why do we need Caching ?
 
 - **Improves Performance**: Data can be retrieved much faster from a cache than from slower storage systems like databases.
 - **Reduces Database Load**: Frequently requested data doesn't need to be fetched from the database every time.
@@ -17,7 +17,7 @@ The storage location where thi data is stored is called **Cache**.
 - **Improves Scalability**: Servers can handle more user requests because fewer requests need expensive processing.
 - **Reduces Cost**: Fewer database queries and network operations can reduce infrastructure costs.
 
-## Types of Caching
+# Types of Caching
 
 | Type | Description |
 |---|---|
@@ -28,11 +28,11 @@ The storage location where thi data is stored is called **Cache**.
 | Distributed caching | Shares cached data across multiple application servers. |
 | CDN caching | Stores content closer to users geographically. |
 
-## Categories of Caching
+# Categories of Caching
 
 The three broad categories are Hardware-level caching, Software-level caching, and Network-level caching.
 
-### Hardware-Level Caching
+## Hardware-Level Caching
 
 Hardware-level caching is caching performed by physical computer hardware to improve the speed of data access and processing.
 
@@ -44,7 +44,7 @@ The CPU stores frequently or recently accessed data in small, extremely fast mem
 | L2 Cache | Larger than L1 but generally slower. |
 | L3 Cache | Larger than L2 and often shared among CPU cores. |
 
-### Software-Level Caching
+## Software-Level Caching
 
 Software-level caching is caching implemented through software to store frequently accessed data and avoid repeatedly executing expensive operations.
 
@@ -71,7 +71,7 @@ With caching:
 - Stores them in Redis.
 - Subsequent requests retrieve data from Redis.
 
-### Network-Level Caching
+## Network-Level Caching
 
 Network-level caching stores copies of frequently requested content at intermediate locations in a network so that users can access the content faster without repeatedly requesting it from the original server.
 
@@ -93,7 +93,7 @@ With CDN caching:
 - Users can receive content from a nearby server.
 - Latency and origin-server load are reduced.
 
-## Cache Hit and Miss Ratio
+# Cache Hit and Miss Ratio
 
 These metrics help in measure cache effectiveness
 
@@ -128,7 +128,7 @@ An 80% hit ratio means 80% of requests were served by the cache.
 
 A higher hit ratio is often desirable, but it doesn't automatically mean the system is performing well. A cache might have a high hit ratio but still return outdated data or have high latency.
 
-## Levels of Caching
+# Levels of Caching
 
 Caching can be classified by where it occurs in the system.
 
@@ -142,7 +142,7 @@ Caching can be classified by where it occurs in the system.
 
 Client-side and server-side caching are the two main categories commonly discussed in web application development.
 
-## Client-Side Caching
+# Client-Side Caching
 
 Client-side caching means storing data on the client device so that repeated requests can be served without contacting the backend every time.
 
@@ -154,7 +154,7 @@ Client-side caching means storing data on the client device so that repeated req
 - IndexedDB
 - Mobile application cache
 
-### How It Works
+## How It Works
 
 Suppose a website contains a logo, CSS file, JavaScript bundle, and product images.
 
@@ -171,14 +171,14 @@ Suppose a website contains a logo, CSS file, JavaScript bundle, and product imag
 3. If the resource needs validation, it may contact the server to check whether it has changed.
 4. It downloads a new copy only when required.
 
-### Advantages
+## Advantages
 
 - Reduces network requests.
 - Improves page loading speed.
 - Reduces server load.
 - Reduces bandwidth usage.
 
-### HTTP Caching Headers
+## HTTP Caching Headers
 
 ```http
 Cache-Control: max-age=3600
@@ -200,7 +200,7 @@ This instructs caches not to store the response.
 
 > **Important:** `no-cache` does not mean "do not cache." `no-store` is the directive used to prohibit storage.
 
-## Server-Side Caching
+# Server-Side Caching
 
 Server-side caching means storing frequently accessed data on the server side so backend requests can be served without repeatedly executing expensive operations.
 
@@ -212,7 +212,7 @@ Server-side caching means storing frequently accessed data on the server side so
 - Application-level caches
 - Database buffer pools
 
-### How It Works
+## How It Works
 
 Suppose a user requests product details.
 
@@ -223,7 +223,7 @@ Suppose a user requests product details.
 5. Store the data in the cache.
 6. Return the response.
 
-### Client-Side vs Server-Side Caching
+## Client-Side vs Server-Side Caching
 
 | Feature | Client-Side | Server-Side |
 |---|---|---|
@@ -234,7 +234,7 @@ Suppose a user requests product details.
 | Data control | Client/browser manages reuse | Backend manages data and policy |
 | Common use | Static resources | Product data, sessions, query results |
 
-## Caching Strategies
+# Caching Strategies
 
 A caching strategy defines **how data is loaded into the cache, how data is updated, and how the cache interacts with the original data source.**
 
@@ -247,13 +247,13 @@ Different strategies are used depending on read frequency, write frequency, cons
 | Write-Through | Read from cache | Cache and DB updated together | Better cache freshness |
 | Write-Back | Read from cache | Cache first, DB later | Faster writes |
 
-## Cache-Aside Pattern
+# Cache-Aside Pattern
 
 Cache-Aside is also known as Lazy Loading in many backend caching discussions.
 
 In this pattern, **the application is responsible for checking the cache, fetching data from the database on a cache miss, and populating the cache.**
 
-### Read Flow
+## Read Flow
 
 Suppose product ID 101 is requested.
 
@@ -288,7 +288,7 @@ public Product getProduct(Long id) {
 }
 ```
 
-### Write Flow
+## Write Flow
 
 Suppose the product price changes.
 
@@ -306,14 +306,14 @@ public void updateProduct(Product product) {
 }
 ```
 
-### Advantages
+## Advantages
 
 - Simple to implement.
 - Cache stores only data that is actually requested.
 - Works well with Redis.
 - Application controls caching behavior.
 
-### Disadvantages
+## Disadvantages
 
 - First request after cache miss is slower.
 - Cache and database can temporarily become inconsistent.
@@ -321,7 +321,7 @@ public void updateProduct(Product product) {
 
 **Real-world use:** Product details, user profiles, product categories, and configuration data.
 
-## Lazy Caching
+# Lazy Caching
 
 Lazy caching means data is loaded into the cache only when it is first requested.
 
@@ -347,7 +347,7 @@ With lazy caching:
 
 This improves memory efficiency.
 
-### Cache Stampede
+## Cache Stampede
 
 Suppose a popular product's cache expires.
 
@@ -365,11 +365,11 @@ Solutions include:
 - Refreshing popular data before expiration.
 - Serving stale data briefly when acceptable.
 
-## Read-Through Caching
+# Read-Through Caching
 
 In Read-Through caching, the application requests data from the cache layer. If the data is missing, the cache layer itself fetches the data from the database and populates the cache.
 
-### Flow
+## Flow
 
 1. Application requests product data from cache.
 2. Cache checks whether the product exists.
@@ -378,7 +378,7 @@ In Read-Through caching, the application requests data from the cache layer. If 
 5. Cache stores the product.
 6. Cache returns the product to the application.
 
-### Difference from Cache-Aside
+## Difference from Cache-Aside
 
 | Cache-Aside | Read-Through |
 |---|---|
@@ -388,24 +388,24 @@ In Read-Through caching, the application requests data from the cache layer. If 
 
 Redis by itself does not automatically perform read-through against your relational database. Your application or a caching framework must implement that behavior.
 
-## Write-Through Caching
+# Write-Through Caching
 
 In Write-Through caching, the cache layer and the database are both updated as part of the write operation.
 
-### Flow
+## Flow
 
 1. Application requests a data update.
 2. Cache layer updates the database.
 3. Cache layer updates its cached copy.
 4. Write operation completes.
 
-### Advantages
+## Advantages
 
 - Cache is less likely to contain outdated data after a successful write.
 - Subsequent reads can use the updated cache.
 - Suitable for frequently read data that also requires reliable cache updates.
 
-### Disadvantages
+## Disadvantages
 
 - Writes can be slower.
 - Cache and database updates can still fail independently unless coordinated.
@@ -413,11 +413,11 @@ In Write-Through caching, the cache layer and the database are both updated as p
 
 > **Important:** Write-through does not automatically guarantee atomic consistency between Redis and a relational database. They are separate systems.
 
-## Write-Back Caching (Write-Behind)
+# Write-Back Caching (Write-Behind)
 
 Write-Back caching updates the cache first and writes the change to the database asynchronously later.
 
-### Flow
+## Flow
 
 1. Application updates the cache.
 2. Cache acknowledges the write.
@@ -430,13 +430,13 @@ Suppose a service receives 10,000 counter updates.
 
 Instead of writing every update directly to the database, the system may accumulate or batch updates and persist them later.
 
-### Advantages
+## Advantages
 
 - Faster write response times.
 - Can reduce database write volume.
 - Useful for high-throughput workloads.
 
-### Disadvantages
+## Disadvantages
 
 - Data can be lost if cache changes are not safely persisted and the cache fails.
 - Database may temporarily contain stale values.
@@ -444,13 +444,13 @@ Instead of writing every update directly to the database, the system may accumul
 
 > **Important:** Redis is not automatically a write-back cache for your database. This behavior requires application or infrastructure logic to persist cached changes safely.
 
-## Cache Expiration
+# Cache Expiration
 
 Cache expiration means cached data becomes invalid after a specified period.
 
 This is commonly implemented using TTL.
 
-### TTL — Time To Live
+## TTL — Time To Live
 
 TTL specifies how long a cache entry is allowed to remain valid.
 
@@ -464,7 +464,7 @@ TTL: 300 seconds
 
 After 300 seconds, the entry expires and is no longer available as a valid cache entry.
 
-### Why Do We Need Expiration?
+## Why Do We Need Expiration?
 
 - Prevents cached data from remaining stale indefinitely.
 - Automatically removes temporary data.
@@ -486,7 +486,7 @@ SET product:101 "Laptop" EX 300
 
 This stores the value with a 300-second expiration.
 
-### TTL Use Cases
+## TTL Use Cases
 
 | Data | Example TTL |
 |---|---|
@@ -498,12 +498,12 @@ This stores the value with a 300-second expiration.
 
 *These are illustrative ranges, not universal production defaults. TTL should be selected based on freshness requirements, update frequency, and workload.*
 
-#### Important Distinction
+### Important Distinction
 
 - TTL controls how long an entry remains valid.
 - Eviction controls which entries are removed when memory or capacity constraints require it.
 
-## Cache Eviction Strategies
+# Cache Eviction Strategies
 
 Cache eviction is the process of removing cached entries to free memory or make room for new entries.
 
@@ -511,7 +511,7 @@ For example, suppose Redis has a memory limit of 1 GB and cache entries keep gro
 
 When memory reaches its configured limit, Redis may need to remove some entries according to its eviction policy.
 
-### No Eviction
+## No Eviction
 
 No Eviction means the cache does not remove existing keys to make room for new data when the configured memory limit is reached.
 
@@ -522,7 +522,6 @@ maxmemory-policy noeviction
 ```
 
 When memory reaches the configured limit:
-
 - Existing keys remain.
 - Redis rejects memory-increasing writes with an error.
 - Reads of existing keys continue to work.
@@ -531,7 +530,7 @@ When memory reaches the configured limit:
 
 **Use case:** When automatic removal of cache entries is not acceptable, and the application must handle write failures.
 
-### LRU — Least Recently Used
+## LRU — Least Recently Used
 
 LRU means Least Recently Used.
 
@@ -556,7 +555,7 @@ Use cases:
 - Browser caching implementations.
 - General workloads where recency is a useful signal.
 
-### LFU — Least Frequently Used
+## LFU — Least Frequently Used
 
 LFU means Least Frequently Used.
 
@@ -575,12 +574,11 @@ If the cache needs to evict one entry, B is the least frequently used.
 **Idea:** Frequently accessed data is more valuable to retain.
 
 Use cases:
-
 - Popular product information.
 - Frequently accessed configuration.
 - Workloads with stable popularity patterns.
 
-### LRU vs LFU
+## LRU vs LFU
 
 | Feature | LRU | LFU |
 |---|---|---|
@@ -590,7 +588,7 @@ Use cases:
 | Best for | Recent access patterns | Popularity patterns |
 | Limitation | May evict popular but temporarily inactive data | May retain old popular data even when its popularity has changed |
 
-### 12.4 TTL
+## TTL
 
 TTL is Time To Live.
 
@@ -608,7 +606,7 @@ The entries expire according to their own expiration times.
 
 **TTL is an expiration policy, not a frequency-based eviction policy like LRU or LFU.**
 
-### Redis Eviction Policies
+## Redis Eviction Policies
 
 Redis provides multiple policies, including:
 
@@ -625,11 +623,11 @@ Redis provides multiple policies, including:
 
 Redis's LRU and LFU policies are approximations rather than exact tracking of every access.
 
-## 13. Cache Validation and Cache Invalidation
+# Cache Validation and Cache Invalidation
 
 These are related but different concepts.
 
-### Cache Validation
+## Cache Validation
 
 Cache validation means checking whether the cached data is still valid or matches the original source.
 
@@ -659,7 +657,7 @@ If the resource changed, the server returns the updated representation.
 
 **Validation helps determine whether a cached copy can be reused.**
 
-### Cache Invalidation
+## Cache Invalidation
 
 Cache invalidation means removing or marking cached data as invalid when the original data changes.
 
@@ -690,7 +688,7 @@ redis.delete("product:" + product.getId());
 
 The next request reloads the latest database value.
 
-### Validation vs Invalidation
+## Validation vs Invalidation
 
 | Feature | Validation | Invalidation |
 |---|---|---|
@@ -699,7 +697,7 @@ The next request reloads the latest database value.
 | Used by | Browsers, HTTP caches, applications | Application and distributed cache systems |
 | Example | HTTP 304 response | Redis DEL command |
 
-### Common Invalidation Techniques
+## Common Invalidation Techniques
 
 - TTL-based expiration.
 - Explicit cache deletion.
@@ -708,10 +706,9 @@ The next request reloads the latest database value.
 - Event-driven invalidation.
 - Write-through updates.
 
-### Cache Consistency Problem
+## Cache Consistency Problem
 
 Consider the following sequence:
-
 1. Application updates database.
 2. Application crashes before deleting the Redis entry.
 3. Redis continues serving old data.
@@ -727,13 +724,13 @@ Solutions include:
 - Versioned data or cache keys.
 - Appropriate consistency guarantees based on business requirements.
 
-## DB Caching — Database-Level Caching
+# DB Caching — Database-Level Caching
 
 Database caching refers to caching mechanisms that improve database performance by reducing disk access or repeated query execution.
 
 There are several different types.
 
-### 14.1 Database Buffer Pool
+## Database Buffer Pool
 
 A database buffer pool stores frequently accessed database pages in memory.
 
@@ -750,7 +747,7 @@ Examples:
 - MySQL InnoDB Buffer Pool.
 - PostgreSQL shared buffers.
 
-### 14.2 Query Result Caching
+## 14.2 Query Result Caching
 
 Query result caching stores the result of an expensive query so it can be reused.
 
@@ -766,7 +763,7 @@ If this query is expensive and frequently executed, caching its result in an app
 
 Not every database automatically caches query results, and query-result caching is different from caching database pages.
 
-### 14.3 Application-Level Database Cache
+## Application-Level Database Cache
 
 The application stores the result of database queries in Redis.
 
@@ -778,7 +775,7 @@ GET product:101
 
 If the product is cached, no SQL query is required.
 
-### Database Cache vs Redis Cache
+## Database Cache vs Redis Cache
 
 | Feature | Database Cache | Redis Cache |
 |---|---|---|
@@ -788,7 +785,7 @@ If the product is cached, no SQL query is required.
 | Managed by | Database engine | Application and Redis configuration |
 | SQL query avoided? | Not necessarily | Usually yes on a cache hit |
 
-## 15. Session Caching
+# Session Caching
 
 Session caching means storing user session information in a cache so that authentication and user state can be accessed quickly.
 
@@ -810,7 +807,7 @@ Value:
 }
 ```
 
-### How It Works
+## How It Works
 
 1. User logs into the application.
 2. Server creates a session.
@@ -820,14 +817,13 @@ Value:
 6. Backend looks up session data in Redis.
 7. User identity and session state are retrieved.
 
-### Why Redis Is Useful for Session Caching
+## Why Redis Is Useful for Session Caching
 
 Suppose an application has five application servers.
 
 If sessions are stored only in the memory of one server, the user may face problems when requests reach another server.
 
 With Redis:
-
 - All servers can access shared session data.
 - User sessions survive individual application-server restarts, assuming Redis remains available and data is preserved.
 - Session expiration can be managed centrally.
@@ -835,7 +831,7 @@ With Redis:
 
 > **Important:** Session IDs are sensitive credentials. Secure cookie handling, HTTPS, session expiration, access control, and protection against session hijacking are essential.
 
-## 16. API Caching
+# API Caching
 
 API caching means caching responses from an API so that repeated requests can return the same response without performing the entire underlying operation.
 
@@ -859,7 +855,7 @@ Suppose categories rarely change.
 - Response is cached.
 - Subsequent requests return cached data.
 
-### API Caching Locations
+## API Caching Locations
 
 | Location | Description |
 |---|---|
@@ -868,7 +864,7 @@ Suppose categories rarely change.
 | Reverse proxy cache | Caches responses before they reach the backend. |
 | Application cache | Backend caches API response data in Redis. |
 
-### API Caching Considerations
+## API Caching Considerations
 
 - HTTP method and cacheability.
 - Query parameters.
@@ -881,11 +877,11 @@ Suppose categories rarely change.
 
 > **Important:** API caching must account for the request's identity and parameters. A response for one user must not be served to another user if the data is private or personalized.
 
-## 17. Redis — Complete Explanation
+# Redis — Complete Explanation
 
 Now that we understand caching concepts, let's learn Redis and how it fits into backend architecture.
 
-### 17.1 What Is Redis?
+## What Is Redis?
 
 **Redis is an in-memory data store that stores data in memory for fast access and supports multiple data structures, persistence, replication, and configurable eviction policies.**
 
@@ -901,10 +897,9 @@ Redis is commonly used as:
 
 Redis stands for **Remote Dictionary Server**.
 
-### Why Is Redis Fast?
+## Why Is Redis Fast?
 
 Redis is fast primarily because:
-
 1. It serves data from memory rather than requiring disk access for every request.
 2. It uses efficient data structures.
 3. Its command processing is designed to minimize overhead.
@@ -913,7 +908,7 @@ Redis is fast primarily because:
 
 Redis is not necessarily faster than every other system in every workload, but it is very effective for low-latency data access.
 
-### 17.2 Redis Architecture
+## Redis Architecture
 
 A typical backend architecture looks like this:
 
@@ -940,9 +935,9 @@ A typical backend architecture looks like this:
 
 Redis acts as a fast storage layer between the application and the database.
 
-### 17.3 How Redis Works Internally
+## How Redis Works Internally
 
-#### Step 1: Redis Stores Data in Key-Value Format
+### Step 1: Redis Stores Data in Key-Value Format
 
 Example:
 
@@ -957,7 +952,7 @@ SET product:101 "Laptop"
 
 Redis can store more complex data using different data structures.
 
-#### Step 2: Redis Stores Data in Memory
+### Step 2: Redis Stores Data in Memory
 
 When you execute:
 
@@ -975,7 +970,7 @@ GET user:101
 
 Redis looks up the key and returns the associated value.
 
-#### Step 3: Redis Processes Commands
+### Step 3: Redis Processes Commands
 
 Redis clients send commands over a network connection.
 
@@ -989,7 +984,7 @@ Redis processes the command and returns the result.
 
 The application receives the result and uses it to construct its API response.
 
-#### Step 4: Redis Manages Expiration
+### Step 4: Redis Manages Expiration
 
 You can configure expiration for keys.
 
@@ -1001,7 +996,7 @@ This creates a key with a 300-second expiration.
 
 Redis tracks expiration and removes expired keys using mechanisms such as passive expiration when keys are accessed and active expiration through periodic sampling.
 
-#### Step 5: Redis Manages Memory
+### Step 5: Redis Manages Memory
 
 Redis uses memory to store data.
 
@@ -1016,7 +1011,7 @@ maxmemory-policy allkeys-lru
 
 This configures Redis with a 1 GB memory limit and an approximate least-recently-used eviction policy across all keys.
 
-#### Step 6: Redis Can Persist Data
+### Step 6: Redis Can Persist Data
 
 Although Redis is primarily an in-memory data store, it supports persistence.
 
@@ -1027,7 +1022,7 @@ Although Redis is primarily an in-memory data store, it supports persistence.
 
 Persistence helps recover data after restarts, but it does not automatically guarantee zero data loss. Durability depends on configuration and operational conditions.
 
-## 18. Redis Data Structures
+## Redis Data Structures
 
 Redis supports several data structures.
 
@@ -1065,7 +1060,7 @@ ZREVRANGE leaderboard 0 9 WITHSCORES
 
 This can be used to retrieve the top 10 users by score.
 
-## 20. How All These Topics Fit Together
+# How All These Topics Fit Together
 
 This is the conceptual hierarchy.
 
