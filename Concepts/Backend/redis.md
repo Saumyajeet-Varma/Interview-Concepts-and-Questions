@@ -211,7 +211,7 @@ Window: 60 seconds
 **Redis TTL**: `60 seconds`
 
 **Redis Commands**
-- First request: `INCR rate_limit"user:101`
+- First request: `INCR rate_limit:user:101`
 - Output: `1`
 - Then set expiry: `EXPIRE rate_limit:user:101 60`
 - Second request: `INCR rate_limit:user:101`
