@@ -1,4 +1,4 @@
-# Redis ?
+# Redis
 
 **Redis is an in-memory data store that stores data in memory for fast access and supports multiple data structures, persistence, replication, and configurable eviction policies.**
 
@@ -14,7 +14,7 @@ Redis is commonly used as:
 
 Redis stands for **Remote Dictionary Server**.
 
-# Why Is Redis Fast?
+# Why Is Redis Fast ?
 
 Redis is fast primarily because:
 1. It serves data from memory rather than requiring disk access for every request.
