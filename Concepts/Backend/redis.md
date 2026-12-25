@@ -54,7 +54,7 @@ Redis acts as a fast storage layer between the application and the database.
 
 # How Redis Works Internally
 
-## Step 1: Redis Stores Data in Key-Value Format
+### Step 1: Redis Stores Data in Key-Value Format
 
 Example:
 
@@ -69,7 +69,7 @@ SET product:101 "Laptop"
 
 Redis can store more complex data using different data structures.
 
-## Step 2: Redis Stores Data in Memory
+### Step 2: Redis Stores Data in Memory
 
 When you execute:
 
@@ -87,7 +87,7 @@ GET user:101
 
 Redis looks up the key and returns the associated value.
 
-## Step 3: Redis Processes Commands
+### Step 3: Redis Processes Commands
 
 Redis clients send commands over a network connection.
 
@@ -101,7 +101,7 @@ Redis processes the command and returns the result.
 
 The application receives the result and uses it to construct its API response.
 
-## Step 4: Redis Manages Expiration
+### Step 4: Redis Manages Expiration
 
 You can configure expiration for keys.
 
@@ -113,7 +113,7 @@ This creates a key with a 300-second expiration.
 
 Redis tracks expiration and removes expired keys using mechanisms such as passive expiration when keys are accessed and active expiration through periodic sampling.
 
-## Step 5: Redis Manages Memory
+### Step 5: Redis Manages Memory
 
 Redis uses memory to store data.
 
@@ -128,7 +128,7 @@ maxmemory-policy allkeys-lru
 
 This configures Redis with a 1 GB memory limit and an approximate least-recently-used eviction policy across all keys.
 
-## Step 6: Redis Can Persist Data
+### Step 6: Redis Can Persist Data
 
 Although Redis is primarily an in-memory data store, it supports persistence.
 
