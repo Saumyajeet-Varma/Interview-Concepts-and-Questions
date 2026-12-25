@@ -249,6 +249,8 @@
         - [x] Redis architecture
         - [x] How Redis works internally ?
         - [x] Redis data structures
+        - [x] Redis Rate Limiter
+        - [x] Redis Sentinel
 - [ ] Transactional emails
     - [ ] What are transactional emails ?
     - [ ] Common use cases
