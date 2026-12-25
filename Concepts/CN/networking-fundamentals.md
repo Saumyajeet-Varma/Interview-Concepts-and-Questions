@@ -8,7 +8,7 @@ Think of an IP address like a postal address.
 
 Example:
 ```
-Google Server: 142.250.183.14
+Google Server: 192.178.174.100
 Your Laptop:   192.168.1.5
 Backend VM:    10.0.2.5
 Database VM:   10.0.3.10
@@ -24,7 +24,7 @@ Database VM:   10.0.3.10
 - Used for internet-facing servers and network gateways.
 - Must still be allowed through firewall and other access controls.
 
-Example: `142.250.183.14`
+Example: `192.178.174.100`
 
 ### Private IP
 
@@ -73,7 +73,7 @@ Useful for:
 
 DNS translates human-readable domain names into IP addresses.
 
-Instead of remembering `142.250.183.14`, we use google.com
+Instead of remembering `192.178.174.100`, we use google.com
 
 DNS allows applications to locate servers using names intead of hardcoding IP addresses
 
