@@ -6,6 +6,15 @@ Think of an IP address like a postal address.
 - IP address identifies the network destination.
 - Port identifies the application or service on that destination.
 
+How to check IP a destination ?
+```bash
+nslookup <domain_name>
+
+nslookup google.com
+nslookup github.com
+nslookup example.com
+```
+
 Example:
 ```
 Google Server: 192.178.174.100
@@ -525,7 +534,7 @@ Why use NAT ?
 - Reduces the need to assign public IPs to every resource.
 - Keeps private workloads from needing direct public internet addressing.
 
-**Important:** NAT does mot replace firewalls. NAT alone is not a complete security mechanism.
+**Important:** NAT does not replace firewalls. NAT alone is not a complete security mechanism.
 
 # Load Balancer
 
