@@ -884,4 +884,4 @@ Suppose categories rarely change.
 
 Now that we understand caching concepts, let's learn Redis and how it fits into backend architecture.
 
-Learn Redis from this file - [redis](./redis.md)
+Learn Redis from here - [Redis](./redis.md)
