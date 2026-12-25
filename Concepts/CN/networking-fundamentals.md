@@ -584,17 +584,6 @@ Can route traffic using:
 - HTTP headers
 - Cookies
 
-
-
-
-
-
-
-
-<!-- Continue from here -->
-
-
-
 # VPC and Cloud Networking
 
 VPC stands for Virtual Private Cloud.
