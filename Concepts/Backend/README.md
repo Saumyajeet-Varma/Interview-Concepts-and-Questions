@@ -295,14 +295,78 @@
         - [x] Scalability
         - [x] Ordering
         - [x] Rate limiting
-- [ ] Elasticsearch
-    - [ ] Why use elasticsearch ?
-    - [ ] Use cases of elasticsearch
-    - [ ] How to create and manage indexes
-    - [ ] Understanding Analysers, Boosting and Pagination
-    - [ ] Advance search patterns
-    - [ ] Kibana
-    - [ ] Best practices
+- [x] Elasticsearch
+    - [x] Why use elasticsearch ?
+    - [x] Traditional Database Search vs Elasticsearch
+        - [x] Traditional Database Search
+        - [x] Elasticsearch search
+        - [x] Comparison
+    - [x] Apache Lucene
+        - [x] Elasticsearch vs Lucene
+    - [x] How Elasticsearch stores and searches data
+        - [x] Inverted index
+        - [x] Forward index
+    - [x] Elasticsearch Indexes: creating and managing them
+        - [x] Create an index
+        - [x] Insert a document
+        - [x] Retrieve a document
+        - [x] Update a document
+        - [x] Delete a document
+        - [x] Bulk indexing
+    - [x] Analyzers
+        - [x] Character filters
+        - [x] Tokenizer
+        - [x] Token filters
+        - [x] Standard analyzer
+        - [x] Custom analyzer
+        - [x] Index-time vs Search-time analyzer
+    - [x] Relevance Scoring: BM25
+        - [x] Relevance
+        - [x] BM25
+        - [x] Term Frequency (TF)
+        - [x] Document Frequency (DF)
+        - [x] Inverse Document Frequency (IDF)
+        - [x] Document length
+        - [x] BM25 formula
+    - [x] Field Boosting
+        - [x] Boost syntax
+    - [x] Elasticsearch use cases
+        - [x] E-commerce product search
+        - [x] Log analytics
+        - [x] Application search
+        - [x] Analytics
+        - [x] Geospatial search
+        - [x] Semantic and hybrid search
+    - [x] Typo tolerance
+        - [x] Edit distance
+        - [x] Fuzzy query
+        - [x] Fuzzy search limitations
+        - [x] Best practices
+    - [x] Advance search patterns
+        - [x] Match query
+        - [x] Match phrase
+        - [x] Multi-match query
+        - [x] Boolean query
+        - [x] Exact match
+        - [x] Range query
+        - [x] Autocomplete
+        - [x] Synonym search
+        - [x] Aggregations
+        - [x] Sorting
+    - [x] Pagination
+        - [x] From and size
+        - [x] Search after
+        - [x] Scroll API
+        - [x] Pagination comparison
+    - [x] Kibana
+        - [x] Features of Kibana
+        - [x] Practical example
+    - [x] Elasticsearch Best practices
+        - [x] Mapping best practices
+        - [x] Query best practices
+        - [x] Indexing best practices
+        - [x] Data consistency best practices
+        - [x] Operational best practices
 - [ ] Error handling
     - [ ] Different types of errors
     - [ ] Error handling strategies
