@@ -881,6 +881,553 @@ Elasticsearch fuzzy matching generates possible term variations within the allow
 - Avoid making every query fuzzy by default.
 
 # Advance Search Patterns
+
+## Match Query
+
+Used for full-text search.
+
+```json
+GET products/_search
+{
+  "query": {
+    "match": {
+      "name": "Samsung mobile"
+    }
+  }
+}
+```
+
+The query text is analyzed before matching.
+
+## Match Phrase
+
+Finds documents containing a phrase with the specified token order and positions.
+
+```json
+GET products/_search
+{
+  "query": {
+    "match_phrase": {
+      "name": "Samsung Galaxy"
+    }
+  }
+}
+```
+
+Useful for:
+- Product names
+- Article titles
+- Exact phrase searches
+
+## Multi-match Query
+
+Search across multiple fields.
+
+```json
+GET products/_search
+{
+  "query": {
+    "multi_match": {
+      "query": "Samsung Galaxy",
+      "fields": [
+        "name^5",
+        "brand^3",
+        "description"
+      ]
+    }
+  }
+}
+```
+
+## Boolean Query
+
+Combines multiple search conditions.
+
+```json
+GET products/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "name": "Samsung"
+          }
+        }
+      ],
+      "filter": [
+        {
+          "range": {
+            "price": {
+              "lte": 80000
+            }
+          }
+        }
+      ],
+      "must_not": [
+        {
+          "term": {
+            "category": "Accessories"
+          }
+        }
+      ],
+      "should": [
+        {
+          "match": {
+            "description": "premium"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+### Boolean clauses
+
+| Clause    | Meaning                                                          |
+|-----------|------------------------------------------------------------------|
+| `must`    | Must match and contributes to scoring                             |
+| `filter`  | Must match but does not contribute to relevance score             |
+| `must_not`| Must not match                                                    |
+| `should`  | Optional match or scoring preference, depending on query context   |
+
+**Important**: should clauses are not always optional. If a Boolean query contains must or filter clauses, should clauses are generally optional unless minimum_should_match requires them.
+
+## Exact Match
+
+Use `term` for exact values in fields such as keyword, IDs and structured values.
+
+```json
+GET products/_search
+{
+  "query": {
+    "term": {
+      "brand": "Samsung"
+    }
+  }
+}
+```
+
+Don't normally use a `term` query against analyzed text fields to search ordinary text.
+
+## Range Query
+
+```json
+GET products/_search
+{
+  "query": {
+    "range": {
+      "price": {
+        "gte": 30000,
+        "lte": 80000
+      }
+    }
+  }
+}
+```
+
+Use cases:
+- Price range
+- Date range
+- Age range
+- Numeric thresholds
+
+## Autocomplete
+
+Autocomplete returns suggestions while the user is typing.
+
+Example:
+```
+User types:
+Sam
+
+Suggestions:
+Samsung Galaxy
+Samsung Galaxy Ultra
+Samsung Galaxy Tab
+```
+
+Common approaches:
+- Prefix queries
+- Edge n-gram analyzer
+- Completion suggester
+
+### Edge n-gram example
+
+```
+Samsung
+
+Tokens:
+S
+Sa
+Sam
+Sams
+Samsu
+Samsung
+```
+
+These prefixes can be indexed for quick suggestion matching.
+
+Trade-off: N-gram indexing increases index size and may create many tokens. Design the minimum and maximum gram lengths according to your search requirements.
+
+## Synonym Search
+
+Synonym filters can map equivalent terms.
+
+Example:
+```
+Query:
+Mobile
+
+Potential matching terms:
+Phone
+Smartphone
+Cellphone
+```
+
+Use cases:
+- Product terminology
+- Domain-specific language
+- User-friendly search
+- Abbreviations
+
+Synonyms must be managed carefully because broad mappings can reduce relevance and precision.
+
+## Aggregations
+
+Aggregations provide analytics over matching documents.
+
+Example:
+```json
+GET products/_search
+{
+  "size": 0,
+  "aggs": {
+    "products_by_brand": {
+      "terms": {
+        "field": "brand"
+      }
+    },
+    "average_price": {
+      "avg": {
+        "field": "price"
+      }
+    }
+  }
+}
+```
+
+Output can include:
+- Number of products per brand
+- Average price
+- Minimum and maximum price
+- Category counts
+
+## Sorting
+
+```json
+GET products/_search
+{
+  "query": {
+    "match": {
+      "name": "Samsung"
+    }
+  },
+  "sort": [
+    {
+      "_score": "desc"
+    },
+    {
+      "price": "asc"
+    }
+  ]
+}
+```
+
+This ranks by relevance first and then price.
+
 # Pagination
+
+Pagination divides search results into smaller pages.
+
+Example:
+```
+Total results: 1000
+
+Page 1 -> Results 1-20
+Page 2 -> Results 21-40
+Page 3 -> Results 41-60
+```
+
+Elasticsearch supports multiple pagination strategies.
+
+## From and size
+
+```json
+GET products/_search
+{
+  "from": 0,
+  "size": 20,
+  "query": {
+    "match": {
+      "name": "Samsung"
+    }
+  }
+}
+```
+
+Parameters:
+- `from`: number of results to skip
+- `size`: number of results to return
+
+### Problem with deep pagination
+
+Suppose the user requests page 500.
+```
+Page size = 20
+
+from = 9990
+size = 20
+```
+
+Each shard needs to collect and sort the requested hits and the preceding hits before the coordinating node can produce the page.
+
+This can cause:
+- Higher memory usage
+- More CPU consumption
+- Increased latency
+- Reduced cluster stability
+
+Elasticsearch defaults to a maximum from + size result window of 10,000.
+
+## Search after
+
+`search_after` is designed for deep pagination.
+
+Instead of skipping thousands of results, the client provides the sort values of the last result from the previous page.
+
+Example:
+```json
+GET products/_search
+{
+  "size": 20,
+  "query": {
+    "match": {
+      "name": "Samsung"
+    }
+  },
+  "sort": [
+    {
+      "_score": "desc"
+    },
+    {
+      "product_id": "asc"
+    }
+  ]
+}
+```
+
+The last result might have sort values:
+```json
+"sort": [12.5, "101"]
+```
+
+Next request:
+```json
+GET products/_search
+{
+  "size": 20,
+  "query": {
+    "match": {
+      "name": "Samsung"
+    }
+  },
+  "sort": [
+    {
+      "_score": "desc"
+    },
+    {
+      "product_id": "asc"
+    }
+  ],
+  "search_after": [12.5, "101"]
+}
+```
+
+Repeat this using the last result's sort values from each page.
+
+Important
+- Keep the query and sort definitions consistent.
+- Use a stable, unique tie-breaker.
+- For a consistent view of changing data across multiple pages, use a Point in Time (PIT) with search_after.
+
+## Scroll API
+
+Scroll maintains a search context and can retrieve large result sets in batches.
+
+It is commonly used for bulk processing and data exports.
+
+For interactive pagination, search_after with PIT is generally preferred.
+
+## Pagination comparison
+
+| Method             | Best Use                             |
+| ------------------ | ------------------------------------ |
+| From + Size        | Shallow UI pagination                |
+| Search After       | Deep pagination                      |
+| Search After + PIT | Consistent deep pagination            |
+| Scroll             | Bulk retrieval and export workflows  |
+
 # Kibana
+
+Kibana is a web-based interface for exploring, visualizing and managing data stored in Elasticsearch.
+
+It is part of the **Elastic Stack**.
+
+| Component       | Purpose                                             |
+| --------------- | --------------------------------------------------- |
+| Elasticsearch   | Stores, indexes, and searches data                  |
+| Kibana          | Visualizes, explores, and manages Elasticsearch data |
+| Logstash        | Collects, transforms, and forwards data            |
+| Beats           | Lightweight agents that collect and ship data       |
+
+## Features of Kibana
+
+### Discover
+
+Search and explore individual documents and logs.
+
+### Dashboard
+
+Display multiple visualizations in one place.
+
+### Visualizations
+
+Create charts, tables, graphs and metrics.
+
+### Dev Tools
+
+Execute Elasticsearch APIs directly.
+
+```json
+GET products/_search
+{
+  "query": {
+    "match": {
+      "name": "Samsung"
+    }
+  }
+}
+```
+
+### Index Management
+
+Inspect indexes, mappings, settings and lifecycle policies.
+
+### Observability
+
+Monitor logs, metrics, application performance and infrastructure.
+
+## Practical example
+
+Suppose a production application generates 10 million logs daily.
+
+Using Elasticsearch and Kibana, you can:
+- Search all payment failures.
+- Filter logs by service.
+- Identify error trends.
+- Visualize request volume.
+- Create alerts for error spikes.
+- Investigate production incidents.
+
 # Elasticsearch Best Practices
+
+## Mapping best practices
+
+- Define explicit mappings for important fields.
+- Use `text` for full-text search.
+- Use `keyword` for exact matching and aggregations.
+- Use appropriate numeric and date types.
+- Avoid uncontrolled dynamic mapping.
+- Avoid creating unnecessary fields.
+
+## Query best practices
+
+- Use `filter` for exact constraints.
+- Use `must` and `should` when relevance scoring is required.
+- Avoid unnecessarily complex queries.
+- Limit fuzzy matching.
+- Boost important fields thoughtfully.
+- Use pagination strategies suitable for the required depth.
+- Avoid wildcard queries beginning with `*` on large datasets unless there is a clear performance justification.
+
+## Indexing best practices
+
+- Use Bulk API for large ingestion workloads.
+- Choose shard sizes and shard counts based on workload and data volume.
+- Avoid creating too many small indexes and shards.
+- Use stable document IDs when synchronizing with a primary database.
+- Avoid frequent unnecessary refreshes.
+- Monitor indexing latency and refresh performance.
+- Use index templates for consistent mappings and settings.
+
+## Data consistency best practices
+
+Elasticsearch is often used as a search projection of a primary database.
+
+```
+User updates product price
+          |
+          v
+MySQL updates product
+          |
+          v
+Event published to Kafka
+          |
+          v
+Consumer processes event
+          |
+          v
+Elasticsearch updated
+          |
+          v
+Product becomes searchable
+```
+
+### Why asynchronous indexing
+
+- Reduces search-system coupling to database transactions.
+- Handles large indexing workloads.
+- Supports retries.
+- Helps absorb traffic spikes.
+- Allows the search index to be rebuilt.
+
+### Important challenges
+
+- Event delivery can fail.
+- Events can arrive out of order.
+- Elasticsearch may temporarily contain stale data.
+- Duplicate events may occur.
+
+### Solution include
+
+- Retry mechanisms
+- Idempotent consumers
+- Version checks
+- Dead-letter queues
+- Reconciliation jobs
+- Transactional outbox pattern
+
+## Operational best practices
+
+- Monitor cluster health.
+- Maintain appropriate replica counts.
+- Track disk usage and memory.
+- Monitor query latency.
+- Avoid uncontrolled field growth.
+- Use snapshots and backups.
+- Use index lifecycle management.
+- Test mappings and query changes before production rollout.
+- Protect Elasticsearch APIs using authentication and authorization.
+- Avoid exposing clusters directly to the public internet.
